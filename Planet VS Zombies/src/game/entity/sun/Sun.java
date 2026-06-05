@@ -1,7 +1,7 @@
 package game.entity.sun;
 
 import app.enums.sun.*;
-import common.utils.Position;
+import common.model.Position;
 
 // >>> Base class for all suns existing in game world.
 public abstract class Sun
@@ -10,6 +10,7 @@ public abstract class Sun
 
     protected SunType type; // Sun type
     protected SunState state; // Current state
+    protected SunSourceType sourceType;
     protected Position position; // Current position
     protected int value; // Collected sun amount
 

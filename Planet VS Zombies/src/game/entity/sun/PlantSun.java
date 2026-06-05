@@ -1,6 +1,7 @@
 package game.entity.sun;
 
 import app.enums.sun.*;
+import common.model.Position;
 
 // >>> Sun produced by a plant.
 public class PlantSun extends Sun
@@ -16,6 +17,7 @@ public class PlantSun extends Sun
         this.value = value;
 
         this.state = SunState.ON_PLANT;
+        this.sourceType = SunSourceType.PLANT;
     }
 
 

@@ -1,4 +1,4 @@
-package common.utils;
+package common.model;
 
 // >>> Represents a coordinate inside game world.
 public class Position

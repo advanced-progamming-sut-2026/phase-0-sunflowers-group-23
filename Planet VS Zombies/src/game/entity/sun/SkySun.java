@@ -1,6 +1,7 @@
 package game.entity.sun;
 
 import app.enums.sun.*;
+import common.model.Position;
 
 // >>> Sun dropped from the sky.
 public class SkySun extends Sun
@@ -25,6 +26,7 @@ public class SkySun extends Sun
         this.landingTick = landingTick;
 
         this.state = SunState.DROPPING;
+        this.sourceType = SunSourceType.SKY;
     }
 
 

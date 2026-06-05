@@ -2,33 +2,41 @@ package game.engine;
 
 import game.engine.time.GameClock;
 import game.engine.time.TickProcessor;
+import game.world.GameWorld;
 
-// >>> Coordinates game simulation flow.
+// >>> Coordinates all time-based game simulations.
 public class GameSimulationEngine
 {
     // -> Properties
-    private GameSession gameSession; // Active game session
+
+    private GameWorld gameWorld; // Current game world
+
     private GameClock gameClock; // Current game clock
-    private TickProcessor tickProcessor; // Tick executor
+
+    private TickProcessor tickProcessor; // Tick execution manager
+
 
     // -> Methods
-    // Advances simulation by given ticks.
+
+    // Advances game time.
     public void advanceTime(long ticks)
     {
-        // TODO: Implement method.
+        // TODO: implement
     }
 
-    // Returns active game session.
-    public GameSession getGameSession()
+    // Returns current game world.
+    public GameWorld getGameWorld()
     {
-        // TODO: Implement method.
-        return null;
+        // TODO: implement
+
+        return gameWorld;
     }
 
-    // Returns game clock.
+    // Returns current game clock.
     public GameClock getGameClock()
     {
-        // TODO: Implement method.
-        return null;
+        // TODO: implement
+
+        return gameClock;
     }
 }

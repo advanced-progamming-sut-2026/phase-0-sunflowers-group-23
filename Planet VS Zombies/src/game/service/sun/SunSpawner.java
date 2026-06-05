@@ -1,6 +1,7 @@
-package game.entity.sun;
+package game.service.sun;
 
-import common.utils.Position;
+import common.model.Position;
+import game.entity.sun.Sun;
 import game.world.GameWorld;
 
 // >>> Creates and inserts suns into game world.

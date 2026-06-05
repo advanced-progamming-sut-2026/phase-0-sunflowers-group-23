@@ -1,18 +1,16 @@
-package game.entity.sun;
+package game.service.sun;
 
-import common.utils.Position;
+import common.model.Position;
+import game.entity.sun.Sun;
 import game.world.GameWorld;
 
 // >>> Handles sun collection logic.
 public class SunCollector
 {
     // -> Properties
-
     private GameWorld gameWorld; // Current game world
 
-
     // -> Methods
-
     // Collects sun at position.
     public void collect(Position position)
     {
