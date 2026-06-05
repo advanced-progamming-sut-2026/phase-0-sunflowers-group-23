@@ -2,7 +2,6 @@ package game.engine;
 
 import game.engine.time.GameClock;
 import game.engine.time.TickProcessor;
-import game.world.GameSession;
 
 // >>> Coordinates game simulation flow.
 public class GameSimulationEngine
