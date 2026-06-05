@@ -1,30 +1,20 @@
 package game.world;
 
-import app.enums.GameState;
-import game.entity.lawnmower.LawnMower;
 import game.entity.sun.Sun;
-import game.entity.wave.*;
+import game.world.plyerGround.Grid;
 
 import java.util.ArrayList;
 import java.util.List;
 
-// >>> Represents current game world state.
+// >>> Represents current state of the game world.
 public class GameWorld
 {
     // -> Properties
-    private int sunAmount; // Current player sun amount
-    private List<Sun> suns; // All active suns in game
-    private GameState gameState;
-    private List<LawnMower> lawnMowers;
-    private ArrayList<Wave> waves;
 
-
-    // -> Constructor
-
-    public GameWorld()
-    {
-        this.suns = new ArrayList<>();
-    }
+    private int sunAmount; // Player suns
+    private List<Sun> suns; // Existing suns
+    private Grid grid; // Current game grid
+    private WorldRule worldRule; // Active world rules
 
 
     // -> Methods
@@ -32,44 +22,52 @@ public class GameWorld
     // Returns current sun amount.
     public int getSunAmount()
     {
-        return sunAmount;
+        // TODO: implement
+        return 0;
     }
 
-    // Adds suns to player storage.
+    // Adds suns.
     public void addSunAmount(int amount)
     {
         // TODO: implement
-
-        this.sunAmount += amount;
     }
 
-    // Removes suns from player storage.
+    // Removes suns.
     public void removeSunAmount(int amount)
     {
         // TODO: implement
-
-        this.sunAmount -= amount;
     }
 
-    // Returns all active suns.
+    // Returns all suns.
     public List<Sun> getSuns()
     {
-        return suns;
+        // TODO: implement
+        return null;
     }
 
-    // Adds new sun to game world.
+    // Adds a sun.
     public void addSun(Sun sun)
     {
         // TODO: implement
-
-        suns.add(sun);
     }
 
-    // Removes sun from game world.
+    // Removes a sun.
     public void removeSun(Sun sun)
     {
         // TODO: implement
+    }
 
-        suns.remove(sun);
+    // Returns game grid.
+    public Grid getGrid()
+    {
+        // TODO: implement
+        return null;
+    }
+
+    // Returns active world rule.
+    public WorldRule getWorldRule()
+    {
+        // TODO: implement
+        return null;
     }
 }

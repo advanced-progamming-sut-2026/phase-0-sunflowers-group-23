@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Modify classes And the perfect preparation of the sun and time">
-      <change afterPath="$PROJECT_DIR$/src/app/enums/GameState.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/lawnmower/LawnMower.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/wave/Wave.java" afterDir="false" />
+    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)">
+      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/BlockedCellType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/Cell.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/CellType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/NormalCellType.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/game/world/GameWorld.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/GameWorld.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/world/Grid.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/plyerGround/Grid.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -107,7 +109,14 @@
       <option name="presentableId" value="LOCAL‎−۰۰۰۰۴" />
       <updated>1780683618145</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL‎−۰۰۰۰۵" summary="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)">
+      <option name="closed" value="true" />
+      <created>1780684980853</created>
+      <option name="number" value="LOCAL‎−۰۰۰۰۵" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۰۵" />
+      <updated>1780684980853</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -125,6 +134,7 @@
     <MESSAGE value="Modify some packages and classes" />
     <MESSAGE value="Modify packages" />
     <MESSAGE value="Modify classes And the perfect preparation of the sun and time" />
-    <option name="LAST_COMMIT_MESSAGE" value="Modify classes And the perfect preparation of the sun and time" />
+    <MESSAGE value="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)" />
   </component>
 </project>
