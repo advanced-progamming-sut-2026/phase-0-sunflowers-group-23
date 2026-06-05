@@ -9,9 +9,7 @@ import java.util.List;
 public class GameWorld
 {
     // -> Properties
-
     private int sunAmount; // Current player sun amount
-
     private List<Sun> suns; // All active suns in game
 
 

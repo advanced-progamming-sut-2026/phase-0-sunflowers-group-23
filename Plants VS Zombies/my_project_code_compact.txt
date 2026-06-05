@@ -1,0 +1,657 @@
+--- FILE: .\src\Main.java ---
+public class Main {
+    public static void main(String[] args) {
+    }
+}
+
+--- FILE: .\src\app\controller\SignupMenuController.java ---
+package app.controller;
+public class SignupMenuController {
+}
+
+--- FILE: .\src\app\enums\Command.java ---
+package app.enums;
+public enum Command {
+}
+
+--- FILE: .\src\app\enums\LevelType.java ---
+package app.enums;
+public enum LevelType {
+    NORMAL,
+    SPECIAL,
+    BOSS
+}
+
+--- FILE: .\src\app\enums\PlantTag.java ---
+package app.enums;
+public enum PlantTag {
+    DAY,
+    NIGHT,
+    SHROOM,
+    WRAMP_UP,
+    PEA,
+    ICE,
+    FIRE,
+    STACK,
+    CHARGE,
+    MAGIC,
+    POISON,
+    WATER,
+    AOE,
+    TRAP,
+    MOVE_ZOMBIES,
+    SUN,
+    EXPLOSIVE
+}
+
+--- FILE: .\src\app\enums\sun\SunSourceType.java ---
+package app.enums.sun;
+public enum SunSourceType
+{
+    SKY,
+    PLANT
+}
+
+--- FILE: .\src\app\enums\sun\SunState.java ---
+package app.enums.sun;
+public enum SunState
+{
+    DROPPING,
+    ON_GROUND,
+    ON_PLANT,
+    COLLECTED
+}
+
+--- FILE: .\src\app\enums\sun\SunType.java ---
+package app.enums.sun;
+public enum SunType
+{
+    NORMAL,
+    SPECIAL,
+    RADIOACTIVE
+}
+
+--- FILE: .\src\app\exception\Exception.java ---
+package app.exception;
+public class Exception extends RuntimeException {
+    public Exception(String message) {
+        super(message);
+    }
+}
+
+--- FILE: .\src\app\model\App.java ---
+package app.model;
+public class App {
+}
+
+--- FILE: .\src\app\model\user\User.java ---
+package app.model.user;
+public class User {
+}
+
+--- FILE: .\src\app\repository\Repository.java ---
+package app.repository;
+public class Repository {
+}
+
+--- FILE: .\src\app\service\AppService.java ---
+package app.service;
+public class AppService {
+}
+
+--- FILE: .\src\app\validator\AppValidator.java ---
+package app.validator;
+public class AppValidator {
+}
+
+--- FILE: .\src\app\view\SignupMenu.java ---
+package app.view;
+public class SignupMenu {
+}
+
+--- FILE: .\src\common\Common.java ---
+package common;
+public class Common {
+}
+
+--- FILE: .\src\common\interfaces\Commands.java ---
+package common.interfaces;
+public interface Commands {
+}
+
+--- FILE: .\src\common\utils\HashUtil.java ---
+package common.utils;
+public class HashUtil {
+}
+
+--- FILE: .\src\common\utils\Position.java ---
+package common.utils;
+public class Position
+{
+    private int x;
+    private int y;
+    public int getX()
+    {
+        return x;
+    }
+    public int getY()
+    {
+        return y;
+    }
+    public void setX(int x)
+    {
+        this.x = x;
+    }
+    public void setY(int y)
+    {
+        this.y = y;
+    }
+}
+
+--- FILE: .\src\game\component\AttackComponent.java ---
+package game.component;
+public class AttackComponent {
+}
+
+--- FILE: .\src\game\component\HealthComponent.java ---
+package game.component;
+public class HealthComponent {
+}
+
+--- FILE: .\src\game\component\PositionComponent.java ---
+package game.component;
+public class PositionComponent {
+}
+
+--- FILE: .\src\game\engine\CollisionSystem.java ---
+package game.engine;
+public class CollisionSystem {
+}
+
+--- FILE: .\src\game\engine\GameLoop.java ---
+package game.engine;
+public class GameLoop {
+}
+
+--- FILE: .\src\game\engine\GameSimulationEngine.java ---
+package game.engine;
+import game.engine.time.GameClock;
+import game.engine.time.TickProcessor;
+public class GameSimulationEngine
+{
+    private GameSession gameSession;
+    private GameClock gameClock;
+    private TickProcessor tickProcessor;
+    public void advanceTime(long ticks)
+    {
+    }
+    public GameSession getGameSession()
+    {
+        return null;
+    }
+    public GameClock getGameClock()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\engine\MovementSystem.java ---
+package game.engine;
+public class MovementSystem {
+}
+
+--- FILE: .\src\game\engine\SpawningSystem.java ---
+package game.engine;
+public class SpawningSystem {
+}
+
+--- FILE: .\src\game\engine\system\plant\PlantSimulationSystem.java ---
+package game.engine.system.plant;
+import game.engine.time.TickSystem;
+public class PlantSimulationSystem implements TickSystem
+{
+    @Override
+    public void update()
+    {
+    }
+}
+
+--- FILE: .\src\game\engine\system\state\GameStateSimulationSystem.java ---
+package game.engine.system.state;
+import game.engine.time.TickSystem;
+public class GameStateSimulationSystem implements TickSystem
+{
+    @Override
+    public void update()
+    {
+    }
+}
+
+--- FILE: .\src\game\engine\system\sun\SunSimulationSystem.java ---
+package game.engine.system.sun;
+import game.engine.time.TickSystem;
+public class SunSimulationSystem implements TickSystem
+{
+    @Override
+    public void update()
+    {
+    }
+}
+
+--- FILE: .\src\game\engine\system\wave\WaveSimulationSystem.java ---
+package game.engine.system.wave;
+import game.engine.time.TickSystem;
+public class WaveSimulationSystem implements TickSystem
+{
+    @Override
+    public void update()
+    {
+    }
+}
+
+--- FILE: .\src\game\engine\system\zombie\ZombieSimulationSystem.java ---
+package game.engine.system.zombie;
+import game.engine.time.TickSystem;
+public class ZombieSimulationSystem implements TickSystem
+{
+    @Override
+    public void update()
+    {
+    }
+}
+
+--- FILE: .\src\game\engine\time\GameClock.java ---
+package game.engine.time;
+public class GameClock
+{
+    private long currentTick;
+    public long getCurrentTick()
+    {
+        return 0;
+    }
+    public void advance(long ticks)
+    {
+    }
+    public double getCurrentSeconds()
+    {
+        return 0;
+    }
+}
+
+--- FILE: .\src\game\engine\time\TickProcessor.java ---
+package game.engine.time;
+import java.util.List;
+public class TickProcessor
+{
+    private List<TickSystem> systems;
+    public void process()
+    {
+    }
+    public void addSystem(TickSystem system)
+    {
+    }
+    public void removeSystem(TickSystem system)
+    {
+    }
+}
+
+--- FILE: .\src\game\engine\time\TickSystem.java ---
+package game.engine.time;
+public interface TickSystem
+{
+    void update();
+}
+
+--- FILE: .\src\game\entity\Entity.java ---
+package game.entity;
+public class Entity {
+}
+
+--- FILE: .\src\game\entity\plant\Plant.java ---
+package game.entity.plant;
+public class Plant {
+}
+
+--- FILE: .\src\game\entity\plant\behavior\SunProducer.java ---
+package game.entity.plant.behavior;
+import game.entity.sun.Sun;
+public interface SunProducer
+{
+    Sun produceSun();
+    boolean canProduceSun();
+    Sun getWaitingSun();
+}
+
+--- FILE: .\src\game\entity\sun\PlantSun.java ---
+package game.entity.sun;
+import app.enums.sun.*;
+public class PlantSun extends Sun
+{
+    public PlantSun(SunType type,
+                    Position position,
+                    int value)
+    {
+        this.type = type;
+        this.position = position;
+        this.value = value;
+        this.state = SunState.ON_PLANT;
+    }
+    @Override
+    public boolean isCollectable()
+    {
+        return true;
+    }
+}
+
+--- FILE: .\src\game\entity\sun\SkySun.java ---
+package game.entity.sun;
+import app.enums.sun.*;
+public class SkySun extends Sun
+{
+    private long spawnTick;
+    private long landingTick;
+    public SkySun(SunType type,
+                  Position position,
+                  int value,
+                  long spawnTick,
+                  long landingTick)
+    {
+        this.type = type;
+        this.position = position;
+        this.value = value;
+        this.spawnTick = spawnTick;
+        this.landingTick = landingTick;
+        this.state = SunState.DROPPING;
+    }
+    public long getSpawnTick()
+    {
+        return spawnTick;
+    }
+    public long getLandingTick()
+    {
+        return landingTick;
+    }
+    @Override
+    public boolean isCollectable()
+    {
+        return state == SunState.DROPPING
+                || state == SunState.ON_GROUND;
+    }
+}
+
+--- FILE: .\src\game\entity\sun\Sun.java ---
+package game.entity.sun;
+import app.enums.sun.*;
+import common.model.Position;
+public abstract class Sun
+{
+    protected SunType type;
+    protected SunState state;
+    protected Position position;
+    protected int value;
+    public SunType getType()
+    {
+        return type;
+    }
+    public SunState getState()
+    {
+        return state;
+    }
+    public void setState(SunState state)
+    {
+        this.state = state;
+    }
+    public Position getPosition()
+    {
+        return position;
+    }
+    public void setPosition(Position position)
+    {
+        this.position = position;
+    }
+    public int getValue()
+    {
+        return value;
+    }
+    public abstract boolean isCollectable();
+}
+
+--- FILE: .\src\game\entity\sun\SunCollector.java ---
+package game.entity.sun;
+import common.model.Position;
+import game.world.GameWorld;
+public class SunCollector
+{
+    private GameWorld gameWorld;
+    public void collect(Position position)
+    {
+    }
+    private void collectSun(Sun sun)
+    {
+    }
+    private void processRadioactiveExplosion(Sun sun)
+    {
+    }
+    private void removeSun(Sun sun)
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\sun\SunDropScheduler.java ---
+package game.entity.sun;
+import game.world.GameWorld;
+public class SunDropScheduler
+{
+    private GameWorld gameWorld;
+    private long lastSpawnTick;
+    public boolean shouldSpawnSun()
+    {
+        return false;
+    }
+    public long calculateSpawnInterval()
+    {
+        return 0;
+    }
+    public void registerSpawn()
+    {
+    }
+    public long getLastSpawnTick()
+    {
+        return 0;
+    }
+}
+
+--- FILE: .\src\game\entity\sun\SunFactory.java ---
+package game.entity.sun;
+import app.enums.sun.SunSourceType;
+import app.enums.sun.SunType;
+import common.model.Position;
+public final class SunFactory
+{
+    private SunFactory()
+    {
+    }
+    public static Sun createSkySun(Position position)
+    {
+        return null;
+    }
+    public static Sun createPlantSun(Position position, SunType type)
+    {
+        return null;
+    }
+    public static Sun createSun(
+            SunType type,
+            SunSourceType sourceType,
+            Position position)
+    {
+        return null;
+    }
+    private static SunType rollSkySunType()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\entity\sun\SunSpawner.java ---
+package game.entity.sun;
+import common.model.Position;
+import game.world.GameWorld;
+public class SunSpawner
+{
+    private GameWorld gameWorld;
+    public Sun spawnSkySun()
+    {
+        return null;
+    }
+    private Position generateRandomPosition()
+    {
+        return null;
+    }
+    private void registerSun(Sun sun)
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\zombie\Zombie.java ---
+package game.entity.zombie;
+public class Zombie {
+}
+
+--- FILE: .\src\game\entity\zombie\beach\Fisherman.java ---
+package game.entity.zombie.beach;
+public class Fisherman {
+}
+
+--- FILE: .\src\game\entity\zombie\beach\Octopus.java ---
+package game.entity.zombie.beach;
+public class Octopus {
+}
+
+--- FILE: .\src\game\entity\zombie\beach\Snorkel.java ---
+package game.entity.zombie.beach;
+public class Snorkel {
+}
+
+--- FILE: .\src\game\entity\zombie\darkages\ImpDragon.java ---
+package game.entity.zombie.darkages;
+public class ImpDragon {
+}
+
+--- FILE: .\src\game\entity\zombie\darkages\Juggler.java ---
+package game.entity.zombie.darkages;
+public class Juggler {
+}
+
+--- FILE: .\src\game\entity\zombie\darkages\King.java ---
+package game.entity.zombie.darkages;
+public class King {
+}
+
+--- FILE: .\src\game\entity\zombie\darkages\Wizard.java ---
+package game.entity.zombie.darkages;
+public class Wizard {
+}
+
+--- FILE: .\src\game\entity\zombie\egypt\ExplorerZombie.java ---
+package game.entity.zombie.egypt;
+public class ExplorerZombie {
+}
+
+--- FILE: .\src\game\entity\zombie\egypt\RaZombie.java ---
+package game.entity.zombie.egypt;
+public class RaZombie {
+}
+
+--- FILE: .\src\game\entity\zombie\egypt\TombRaiser.java ---
+package game.entity.zombie.egypt;
+public class TombRaiser{
+}
+
+--- FILE: .\src\game\entity\zombie\general\Basic.java ---
+package game.entity.zombie.general;
+public class Basic {
+}
+
+--- FILE: .\src\game\entity\zombie\general\BlockHead.java ---
+package game.entity.zombie.general;
+public class BlockHead {
+}
+
+--- FILE: .\src\game\entity\zombie\general\BucketHead.java ---
+package game.entity.zombie.general;
+public class BucketHead {
+}
+
+--- FILE: .\src\game\entity\zombie\general\ConeHead.java ---
+package game.entity.zombie.general;
+public class ConeHead {
+}
+
+--- FILE: .\src\game\entity\zombie\general\Knight.java ---
+package game.entity.zombie.general;
+public class Knight {
+}
+
+--- FILE: .\src\game\entity\zombie\ice\DodoRiderZombie.java ---
+package game.entity.zombie.ice;
+public class DodoRiderZombie {
+}
+
+--- FILE: .\src\game\entity\zombie\ice\HunterZombie.java ---
+package game.entity.zombie.ice;
+public class HunterZombie {
+}
+
+--- FILE: .\src\game\entity\zombie\ice\Troglobite.java ---
+package game.entity.zombie.ice;
+public class Troglobite {
+}
+
+--- FILE: .\src\game\world\GameWorld.java ---
+package game.world;
+import game.entity.sun.Sun;
+import java.util.ArrayList;
+import java.util.List;
+public class GameWorld
+{
+    private long currentTick;
+    private int sunAmount;
+    private List<Sun> suns;
+    public GameWorld()
+    {
+        this.suns = new ArrayList<>();
+    }
+    public long getCurrentTick()
+    {
+        return 0;
+    }
+    public void setCurrentTick(long currentTick)
+    {
+    }
+    public int getSunAmount()
+    {
+        return 0;
+    }
+    public void addSunAmount(int amount)
+    {
+    }
+    public void removeSunAmount(int amount)
+    {
+    }
+    public List<Sun> getSuns()
+    {
+        return null;
+    }
+    public void addSun(Sun sun)
+    {
+    }
+    public void removeSun(Sun sun)
+    {
+    }
+}
+
+--- FILE: .\src\game\world\Grid.java ---
+package game.world;
+public class Grid {
+}
+
