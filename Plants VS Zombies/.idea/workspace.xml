@@ -1,35 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Modify some packages and classes">
-      <change afterPath="$PROJECT_DIR$/src/common/Commands.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/exception/Exception.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/exception/Exception.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/repository/Repository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/repository/Repository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/service/AppService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/service/AppService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/validator/AppValidator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/validator/AppValidator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/view/SignupMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/view/SignupMenu.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/common/interfaces/Commands.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/Zombie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/Zombie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/beach/Fisherman.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/beach/Fisherman.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/beach/Octopus.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/beach/Octopus.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/beach/Snorkel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/beach/Snorkel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/darkages/ImpDragon.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/darkages/ImpDragon.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/darkages/Juggler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/darkages/Juggler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/darkages/King.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/darkages/King.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/darkages/Wizard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/darkages/Wizard.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/egypt/ExplorerZombie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/egypt/ExplorerZombie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/egypt/RaZombie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/egypt/RaZombie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/egypt/TombRaiser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/egypt/TombRaiser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/general/Basic.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/general/Basic.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/general/BlockHead.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/general/BlockHead.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/general/BucketHead.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/general/BucketHead.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/general/ConeHead.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/general/ConeHead.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/general/Knight.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/general/Knight.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/ice/DodoRiderZombie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/ice/DodoRiderZombie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/ice/HunterZombie.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/ice/HunterZombie.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/zombie/ice/Troglobite.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/zombie/ice/Troglobite.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/world/GameWorld.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/GameWorld.java" afterDir="false" />
+    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Modify packages">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/my_project_code_compact.txt" beforeDir="false" afterPath="$PROJECT_DIR$/my_project_code_compact.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/engine/GameSimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/engine/GameSimulationEngine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/entity/sun/Sun.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/sun/Sun.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/entity/sun/SunDropScheduler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/service/sun/SunDropScheduler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/service/sun/SunFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/service/sun/SunFactory.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +60,7 @@
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies",
     "onboarding.tips.debug.path": "E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies/src/Main.java",
-    "project.structure.last.edited": "Modules",
+    "project.structure.last.edited": "Artifacts",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2"
   }
@@ -116,7 +94,14 @@
       <option name="presentableId" value="LOCAL‎−۰۰۰۰۲" />
       <updated>1780678376520</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL‎−۰۰۰۰۳" summary="Modify packages">
+      <option name="closed" value="true" />
+      <created>1780680776802</created>
+      <option name="number" value="LOCAL‎−۰۰۰۰۳" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۰۳" />
+      <updated>1780680776802</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -132,6 +117,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Modify some packages and classes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Modify some packages and classes" />
+    <MESSAGE value="Modify packages" />
+    <option name="LAST_COMMIT_MESSAGE" value="Modify packages" />
   </component>
 </project>

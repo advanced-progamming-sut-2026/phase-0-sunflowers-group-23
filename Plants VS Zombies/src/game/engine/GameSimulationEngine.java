@@ -8,16 +8,11 @@ import game.world.GameWorld;
 public class GameSimulationEngine
 {
     // -> Properties
-
     private GameWorld gameWorld; // Current game world
-
     private GameClock gameClock; // Current game clock
-
     private TickProcessor tickProcessor; // Tick execution manager
 
-
     // -> Methods
-
     // Advances game time.
     public void advanceTime(long ticks)
     {

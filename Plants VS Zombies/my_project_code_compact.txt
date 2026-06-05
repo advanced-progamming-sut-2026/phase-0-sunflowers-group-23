@@ -1,6 +1,8 @@
 --- FILE: .\src\Main.java ---
-public class Main {
-    public static void main(String[] args) {
+void main() {
+    IO.println(String.format("Hello and welcome!"));
+    for (int i = 1; i <= 5; i++) {
+        IO.println("i = " + i);
     }
 }
 
@@ -73,10 +75,7 @@ public enum SunType
 
 --- FILE: .\src\app\exception\Exception.java ---
 package app.exception;
-public class Exception extends RuntimeException {
-    public Exception(String message) {
-        super(message);
-    }
+public class Exception {
 }
 
 --- FILE: .\src\app\model\App.java ---
@@ -109,23 +108,18 @@ package app.view;
 public class SignupMenu {
 }
 
+--- FILE: .\src\common\Commands.java ---
+package common;
+public class Commands {
+}
+
 --- FILE: .\src\common\Common.java ---
 package common;
 public class Common {
 }
 
---- FILE: .\src\common\interfaces\Commands.java ---
-package common.interfaces;
-public interface Commands {
-}
-
---- FILE: .\src\common\utils\HashUtil.java ---
-package common.utils;
-public class HashUtil {
-}
-
---- FILE: .\src\common\utils\Position.java ---
-package common.utils;
+--- FILE: .\src\common\model\Position.java ---
+package common.model;
 public class Position
 {
     private int x;
@@ -146,6 +140,11 @@ public class Position
     {
         this.y = y;
     }
+}
+
+--- FILE: .\src\common\utils\HashUtil.java ---
+package common.utils;
+public class HashUtil {
 }
 
 --- FILE: .\src\game\component\AttackComponent.java ---
@@ -177,21 +176,22 @@ public class GameLoop {
 package game.engine;
 import game.engine.time.GameClock;
 import game.engine.time.TickProcessor;
+import game.world.GameWorld;
 public class GameSimulationEngine
 {
-    private GameSession gameSession;
+    private GameWorld gameWorld;
     private GameClock gameClock;
     private TickProcessor tickProcessor;
     public void advanceTime(long ticks)
     {
     }
-    public GameSession getGameSession()
+    public GameWorld getGameWorld()
     {
-        return null;
+        return gameWorld;
     }
     public GameClock getGameClock()
     {
-        return null;
+        return gameClock;
     }
 }
 
@@ -325,6 +325,7 @@ public interface SunProducer
 --- FILE: .\src\game\entity\sun\PlantSun.java ---
 package game.entity.sun;
 import app.enums.sun.*;
+import common.model.Position;
 public class PlantSun extends Sun
 {
     public PlantSun(SunType type,
@@ -335,6 +336,7 @@ public class PlantSun extends Sun
         this.position = position;
         this.value = value;
         this.state = SunState.ON_PLANT;
+        this.sourceType = SunSourceType.PLANT;
     }
     @Override
     public boolean isCollectable()
@@ -346,6 +348,7 @@ public class PlantSun extends Sun
 --- FILE: .\src\game\entity\sun\SkySun.java ---
 package game.entity.sun;
 import app.enums.sun.*;
+import common.model.Position;
 public class SkySun extends Sun
 {
     private long spawnTick;
@@ -362,6 +365,7 @@ public class SkySun extends Sun
         this.spawnTick = spawnTick;
         this.landingTick = landingTick;
         this.state = SunState.DROPPING;
+        this.sourceType = SunSourceType.SKY;
     }
     public long getSpawnTick()
     {
@@ -387,6 +391,7 @@ public abstract class Sun
 {
     protected SunType type;
     protected SunState state;
+    protected SunSourceType sourceType;
     protected Position position;
     protected int value;
     public SunType getType()
@@ -413,103 +418,11 @@ public abstract class Sun
     {
         return value;
     }
+    public SunSourceType getSourceType()
+    {
+        return sourceType;
+    }
     public abstract boolean isCollectable();
-}
-
---- FILE: .\src\game\entity\sun\SunCollector.java ---
-package game.entity.sun;
-import common.model.Position;
-import game.world.GameWorld;
-public class SunCollector
-{
-    private GameWorld gameWorld;
-    public void collect(Position position)
-    {
-    }
-    private void collectSun(Sun sun)
-    {
-    }
-    private void processRadioactiveExplosion(Sun sun)
-    {
-    }
-    private void removeSun(Sun sun)
-    {
-    }
-}
-
---- FILE: .\src\game\entity\sun\SunDropScheduler.java ---
-package game.entity.sun;
-import game.world.GameWorld;
-public class SunDropScheduler
-{
-    private GameWorld gameWorld;
-    private long lastSpawnTick;
-    public boolean shouldSpawnSun()
-    {
-        return false;
-    }
-    public long calculateSpawnInterval()
-    {
-        return 0;
-    }
-    public void registerSpawn()
-    {
-    }
-    public long getLastSpawnTick()
-    {
-        return 0;
-    }
-}
-
---- FILE: .\src\game\entity\sun\SunFactory.java ---
-package game.entity.sun;
-import app.enums.sun.SunSourceType;
-import app.enums.sun.SunType;
-import common.model.Position;
-public final class SunFactory
-{
-    private SunFactory()
-    {
-    }
-    public static Sun createSkySun(Position position)
-    {
-        return null;
-    }
-    public static Sun createPlantSun(Position position, SunType type)
-    {
-        return null;
-    }
-    public static Sun createSun(
-            SunType type,
-            SunSourceType sourceType,
-            Position position)
-    {
-        return null;
-    }
-    private static SunType rollSkySunType()
-    {
-        return null;
-    }
-}
-
---- FILE: .\src\game\entity\sun\SunSpawner.java ---
-package game.entity.sun;
-import common.model.Position;
-import game.world.GameWorld;
-public class SunSpawner
-{
-    private GameWorld gameWorld;
-    public Sun spawnSkySun()
-    {
-        return null;
-    }
-    private Position generateRandomPosition()
-    {
-        return null;
-    }
-    private void registerSun(Sun sun)
-    {
-    }
 }
 
 --- FILE: .\src\game\entity\zombie\Zombie.java ---
@@ -564,7 +477,7 @@ public class RaZombie {
 
 --- FILE: .\src\game\entity\zombie\egypt\TombRaiser.java ---
 package game.entity.zombie.egypt;
-public class TombRaiser{
+public class TombRaiser {
 }
 
 --- FILE: .\src\game\entity\zombie\general\Basic.java ---
@@ -607,6 +520,109 @@ package game.entity.zombie.ice;
 public class Troglobite {
 }
 
+--- FILE: .\src\game\service\sun\SunCollector.java ---
+package game.service.sun;
+import common.model.Position;
+import game.entity.sun.Sun;
+import game.world.GameWorld;
+public class SunCollector
+{
+    private GameWorld gameWorld;
+    public void collect(Position position)
+    {
+    }
+    private void collectSun(Sun sun)
+    {
+    }
+    private void processRadioactiveExplosion(Sun sun)
+    {
+    }
+    private void removeSun(Sun sun)
+    {
+    }
+}
+
+--- FILE: .\src\game\service\sun\SunDropScheduler.java ---
+package game.service.sun;
+import game.engine.time.GameClock;
+import game.world.GameWorld;
+public class SunDropScheduler
+{
+    private GameWorld gameWorld;
+    private long lastSpawnTick;
+    private GameClock gameClock;
+    public boolean shouldSpawnSun()
+    {
+        return false;
+    }
+    public long calculateSpawnInterval()
+    {
+        return 0;
+    }
+    public void registerSpawn()
+    {
+    }
+    public long getLastSpawnTick()
+    {
+        return 0;
+    }
+}
+
+--- FILE: .\src\game\service\sun\SunFactory.java ---
+package game.service.sun;
+import app.enums.sun.SunSourceType;
+import app.enums.sun.SunType;
+import common.model.Position;
+import game.entity.sun.Sun;
+public final class SunFactory
+{
+    private SunFactory()
+    {
+    }
+    public static Sun createSun(
+            SunType type,
+            SunSourceType sourceType,
+            Position position)
+    {
+        return null;
+    }
+    public static Sun createSkySun(Position position)
+    {
+        return null;
+    }
+    public static Sun createPlantSun(
+            Position position,
+            SunType type)
+    {
+        return null;
+    }
+    private static SunType rollSkySunType()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\service\sun\SunSpawner.java ---
+package game.service.sun;
+import common.model.Position;
+import game.entity.sun.Sun;
+import game.world.GameWorld;
+public class SunSpawner
+{
+    private GameWorld gameWorld;
+    public Sun spawnSkySun()
+    {
+        return null;
+    }
+    private Position generateRandomPosition()
+    {
+        return null;
+    }
+    private void registerSun(Sun sun)
+    {
+    }
+}
+
 --- FILE: .\src\game\world\GameWorld.java ---
 package game.world;
 import game.entity.sun.Sun;
@@ -614,39 +630,35 @@ import java.util.ArrayList;
 import java.util.List;
 public class GameWorld
 {
-    private long currentTick;
     private int sunAmount;
     private List<Sun> suns;
     public GameWorld()
     {
         this.suns = new ArrayList<>();
     }
-    public long getCurrentTick()
-    {
-        return 0;
-    }
-    public void setCurrentTick(long currentTick)
-    {
-    }
     public int getSunAmount()
     {
-        return 0;
+        return sunAmount;
     }
     public void addSunAmount(int amount)
     {
+        this.sunAmount += amount;
     }
     public void removeSunAmount(int amount)
     {
+        this.sunAmount -= amount;
     }
     public List<Sun> getSuns()
     {
-        return null;
+        return suns;
     }
     public void addSun(Sun sun)
     {
+        suns.add(sun);
     }
     public void removeSun(Sun sun)
     {
+        suns.remove(sun);
     }
 }
 

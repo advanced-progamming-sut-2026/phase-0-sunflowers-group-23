@@ -1,8 +1,9 @@
-package game.entity.sun;
+package game.service.sun;
 
 import app.enums.sun.SunSourceType;
 import app.enums.sun.SunType;
 import common.model.Position;
+import game.entity.sun.Sun;
 
 // >>> Creates sun objects.
 public final class SunFactory

@@ -58,6 +58,11 @@ public abstract class Sun
         return value;
     }
 
+    public SunSourceType getSourceType()
+    {
+        return sourceType;
+    }
+
     // Determines whether sun can be collected.
     public abstract boolean isCollectable();
 }
