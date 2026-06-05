@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Modify packages">
+    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Modify classes And the perfect preparation of the sun and time">
+      <change afterPath="$PROJECT_DIR$/src/app/enums/GameState.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/lawnmower/LawnMower.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/wave/Wave.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/my_project_code_compact.txt" beforeDir="false" afterPath="$PROJECT_DIR$/my_project_code_compact.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/engine/GameSimulationEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/engine/GameSimulationEngine.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/sun/Sun.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/sun/Sun.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/sun/SunDropScheduler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/service/sun/SunDropScheduler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/service/sun/SunFactory.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/service/sun/SunFactory.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/world/GameWorld.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/GameWorld.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,7 +100,14 @@
       <option name="presentableId" value="LOCAL‎−۰۰۰۰۳" />
       <updated>1780680776802</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL‎−۰۰۰۰۴" summary="Modify classes And the perfect preparation of the sun and time">
+      <option name="closed" value="true" />
+      <created>1780683618145</created>
+      <option name="number" value="LOCAL‎−۰۰۰۰۴" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۰۴" />
+      <updated>1780683618145</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -118,6 +124,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Modify some packages and classes" />
     <MESSAGE value="Modify packages" />
-    <option name="LAST_COMMIT_MESSAGE" value="Modify packages" />
+    <MESSAGE value="Modify classes And the perfect preparation of the sun and time" />
+    <option name="LAST_COMMIT_MESSAGE" value="Modify classes And the perfect preparation of the sun and time" />
   </component>
 </project>

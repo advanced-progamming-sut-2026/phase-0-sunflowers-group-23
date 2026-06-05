@@ -1,6 +1,9 @@
 package game.world;
 
+import app.enums.GameState;
+import game.entity.lawnmower.LawnMower;
 import game.entity.sun.Sun;
+import game.entity.wave.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +14,9 @@ public class GameWorld
     // -> Properties
     private int sunAmount; // Current player sun amount
     private List<Sun> suns; // All active suns in game
+    private GameState gameState;
+    private List<LawnMower> lawnMowers;
+    private ArrayList<Wave> waves;
 
 
     // -> Constructor
