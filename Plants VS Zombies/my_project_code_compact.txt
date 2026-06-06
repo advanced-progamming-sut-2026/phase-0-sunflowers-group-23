@@ -155,6 +155,14 @@ public enum EffectType
     SHOCK
 }
 
+--- FILE: .\src\app\enums\greenhouse\GreenhousePlantType.java ---
+package app.enums.greenhouse;
+public enum GreenhousePlantType
+{
+    MARIGOLD,
+    BOOST_PLANT
+}
+
 --- FILE: .\src\app\enums\plant\PlantCategory.java ---
 package app.enums.plant;
 public enum PlantCategory
@@ -263,6 +271,66 @@ public class Repository {
 --- FILE: .\src\app\service\AppService.java ---
 package app.service;
 public class AppService {
+}
+
+--- FILE: .\src\app\service\greenhouse\GreenhouseService.java ---
+package app.service.greenhouse;
+import game.entity.greenhouse.*;
+public class GreenhouseService
+{
+    private Greenhouse greenhouse;
+    private PlantBoostInventory boostInventory;
+    public void showGreenhouse()
+    {
+    }
+    public boolean unlockPot(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean plant(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean collect(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean grow(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public int calculateGrowCost(
+            GreenhousePlant plant
+    )
+    {
+        return 0;
+    }
+    public boolean canPlant(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean canCollect(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
 }
 
 --- FILE: .\src\app\validator\AppValidator.java ---
@@ -641,6 +709,130 @@ public abstract class TimedEffect
     {
         return currentTick >=
                 startTick + durationTicks;
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\Greenhouse.java ---
+package game.entity.greenhouse;
+import java.util.List;
+public class Greenhouse
+{
+    private List<GreenhousePot> pots;
+    public List<GreenhousePot> getPots()
+    {
+        return pots;
+    }
+    public GreenhousePot getPot(
+            int x,
+            int y
+    )
+    {
+        return null;
+    }
+    public int getPotCount()
+    {
+        return 0;
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\GreenhousePlant.java ---
+package game.entity.greenhouse;
+import app.enums.greenhouse.GreenhousePlantType;
+import app.enums.plant.PlantType;
+import java.time.LocalDateTime;
+public class GreenhousePlant
+{
+    private GreenhousePlantType greenhouseType;
+    private PlantType plantType;
+    private LocalDateTime plantedAt;
+    private LocalDateTime readyAt;
+    public GreenhousePlantType getGreenhouseType()
+    {
+        return greenhouseType;
+    }
+    public PlantType getPlantType()
+    {
+        return plantType;
+    }
+    public LocalDateTime getPlantedAt()
+    {
+        return plantedAt;
+    }
+    public LocalDateTime getReadyAt()
+    {
+        return readyAt;
+    }
+    public boolean isReady()
+    {
+        return false;
+    }
+    public long getRemainingHours()
+    {
+        return 0;
+    }
+    public void completeGrowth()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\GreenhousePot.java ---
+package game.entity.greenhouse;
+import common.model.Position;
+public class GreenhousePot
+{
+    private Position position;
+    private boolean unlocked;
+    private GreenhousePlant plant;
+    public Position getPosition()
+    {
+        return position;
+    }
+    public boolean isUnlocked()
+    {
+        return unlocked;
+    }
+    public void unlock()
+    {
+    }
+    public GreenhousePlant getPlant()
+    {
+        return plant;
+    }
+    public void setPlant(
+            GreenhousePlant plant
+    )
+    {
+        this.plant = plant;
+    }
+    public boolean isEmpty()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\PlantBoostInventory.java ---
+package game.entity.greenhouse;
+import app.enums.plant.PlantType;
+import java.util.Set;
+public class PlantBoostInventory
+{
+    private Set<PlantType> boostedPlants;
+    public boolean hasBoost(
+            PlantType plantType
+    )
+    {
+        return false;
+    }
+    public void addBoost(
+            PlantType plantType
+    )
+    {
+    }
+    public boolean consumeBoost(
+            PlantType plantType
+    )
+    {
+        return false;
     }
 }
 
