@@ -4,13 +4,10 @@ package game.entity.lawnmower;
 public class LawnMower
 {
     // -> Properties
-
     private int row; // Lane number
     private boolean used; // Has already been triggered
 
-
     // -> Methods
-
     // Returns mower row.
     public int getRow()
     {

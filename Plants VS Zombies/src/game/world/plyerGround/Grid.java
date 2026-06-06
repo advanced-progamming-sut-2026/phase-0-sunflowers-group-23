@@ -6,16 +6,12 @@ import java.util.List;
 public class Grid
 {
     // -> Properties
-
     private int rowCount; // Total rows
-
     private int columnCount; // Total columns
-
     private List<Cell> cells; // All cells
 
 
     // -> Methods
-
     // Returns row count.
     public int getRowCount()
     {

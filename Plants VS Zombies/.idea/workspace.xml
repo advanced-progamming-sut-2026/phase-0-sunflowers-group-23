@@ -1,14 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)">
-      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/BlockedCellType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/Cell.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/CellType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/world/plyerGround/NormalCellType.java" afterDir="false" />
+    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Building an initial playground for future expansion">
+      <change afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantCategory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantState.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantCooldown.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantDefinition.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantFoodState.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantHealth.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantLevel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantTags.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/AbstractPlantAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ArmingAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/AttackAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/AuraAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ChargeAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ExplodeAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/PassiveAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/PlantAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/PlantFoodAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ProjectileModifierAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/RedirectZombieAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/SunProductionAbility.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/AttackStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/ExplosionStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/PlantFoodStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/PlantStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/SunProductionStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/TargetingStrategy.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/world/GameWorld.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/GameWorld.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/world/Grid.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/plyerGround/Grid.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/my_project_code_compact.txt" beforeDir="false" afterPath="$PROJECT_DIR$/my_project_code_compact.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/enums/PlantTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantTag.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/entity/lawnmower/LawnMower.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/lawnmower/LawnMower.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/entity/plant/Plant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/plant/Plant.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/entity/plant/behavior/SunProducer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/world/plyerGround/Grid.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/plyerGround/Grid.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,20 +79,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "project-structure",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies",
-    "onboarding.tips.debug.path": "E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies/src/Main.java",
-    "project.structure.last.edited": "Artifacts",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;project-structure&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies/src/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -116,7 +143,14 @@
       <option name="presentableId" value="LOCAL‎−۰۰۰۰۵" />
       <updated>1780684980853</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL‎−۰۰۰۰۶" summary="Building an initial playground for future expansion">
+      <option name="closed" value="true" />
+      <created>1780686583173</created>
+      <option name="number" value="LOCAL‎−۰۰۰۰۶" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۰۶" />
+      <updated>1780686583173</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -135,6 +169,7 @@
     <MESSAGE value="Modify packages" />
     <MESSAGE value="Modify classes And the perfect preparation of the sun and time" />
     <MESSAGE value="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)" />
-    <option name="LAST_COMMIT_MESSAGE" value="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)" />
+    <MESSAGE value="Building an initial playground for future expansion" />
+    <option name="LAST_COMMIT_MESSAGE" value="Building an initial playground for future expansion" />
   </component>
 </project>
