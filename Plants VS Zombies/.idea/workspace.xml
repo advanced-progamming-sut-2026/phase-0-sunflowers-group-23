@@ -1,41 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Building an initial playground for future expansion">
-      <change afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantCategory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantState.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantCooldown.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantDefinition.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantFoodState.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantHealth.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantLevel.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantTags.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/AbstractPlantAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ArmingAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/AttackAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/AuraAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ChargeAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ExplodeAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/PassiveAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/PlantAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/PlantFoodAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/ProjectileModifierAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/RedirectZombieAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/ability/SunProductionAbility.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/AttackStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/ExplosionStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/PlantFoodStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/PlantStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/SunProductionStrategy.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/plant/strategy/TargetingStrategy.java" afterDir="false" />
+    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="The first implementation of the plant concept in the game">
+      <change afterPath="$PROJECT_DIR$/src/game/entity/registry/PlantDefinitionLoader.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/registry/PlantRegistry.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/service/plant/PlantDefinitionBuilder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/service/plant/PlantFactory.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/my_project_code_compact.txt" beforeDir="false" afterPath="$PROJECT_DIR$/my_project_code_compact.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/enums/PlantTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/enums/plant/PlantTag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/lawnmower/LawnMower.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/lawnmower/LawnMower.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/game/entity/plant/Plant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/plant/Plant.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/plant/behavior/SunProducer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/world/plyerGround/Grid.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/world/plyerGround/Grid.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/entity/plant/PlantDefinition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantDefinition.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -150,7 +124,14 @@
       <option name="presentableId" value="LOCAL‎−۰۰۰۰۶" />
       <updated>1780686583173</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL‎−۰۰۰۰۷" summary="The first implementation of the plant concept in the game">
+      <option name="closed" value="true" />
+      <created>1780729837445</created>
+      <option name="number" value="LOCAL‎−۰۰۰۰۷" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۰۷" />
+      <updated>1780729837445</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -170,6 +151,7 @@
     <MESSAGE value="Modify classes And the perfect preparation of the sun and time" />
     <MESSAGE value="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)" />
     <MESSAGE value="Building an initial playground for future expansion" />
-    <option name="LAST_COMMIT_MESSAGE" value="Building an initial playground for future expansion" />
+    <MESSAGE value="The first implementation of the plant concept in the game" />
+    <option name="LAST_COMMIT_MESSAGE" value="The first implementation of the plant concept in the game" />
   </component>
 </project>

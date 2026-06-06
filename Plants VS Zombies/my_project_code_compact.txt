@@ -604,6 +604,12 @@ public class Plant
     public void removeAbility(PlantAbility ability)
     {
     }
+    public void setStats(PlantDefinition stats) {
+        this.stats = stats;
+    }
+    public void setHealth(PlantHealth health) {
+        this.health = health;
+    }
 }
 
 --- FILE: .\src\game\entity\plant\PlantCooldown.java ---
@@ -627,6 +633,8 @@ public class PlantCooldown
 --- FILE: .\src\game\entity\plant\PlantDefinition.java ---
 package game.entity.plant;
 import app.enums.plant.*;
+import game.entity.plant.ability.PlantAbility;
+import java.util.List;
 import java.util.Set;
 public class PlantDefinition
 {
@@ -636,6 +644,7 @@ public class PlantDefinition
     private int maxHealth;
     private int cooldown;
     private PlantTags tags;
+    private List<PlantAbility> abilities;
     public PlantType getType()
     {
         return null;
@@ -656,13 +665,17 @@ public class PlantDefinition
     {
         return 0;
     }
-    public Set<PlantTag> getTags()
+    public PlantTags getTags()
     {
         return null;
     }
     public boolean hasTag(PlantTag tag)
     {
         return false;
+    }
+    public List<PlantAbility> getAbilities()
+    {
+        return abilities;
     }
 }
 
@@ -813,20 +826,59 @@ public class ArmingAbility
 
 --- FILE: .\src\game\entity\plant\ability\AttackAbility.java ---
 package game.entity.plant.ability;
+import game.entity.plant.Plant;
 import game.entity.plant.strategy.AttackStrategy;
 import game.entity.plant.strategy.TargetingStrategy;
+import game.entity.zombie.Zombie;
+import game.world.GameWorld;
+import java.util.List;
 public class AttackAbility
         extends AbstractPlantAbility
 {
     private TargetingStrategy targetingStrategy;
     private AttackStrategy attackStrategy;
+    @Override
+    public void update(
+            Plant plant,
+            GameWorld world,
+            long currentTick
+    )
+    {
+        List<Zombie> targets =
+                targetingStrategy.selectTargets(
+                        plant,
+                        world
+                );
+        if (targets.isEmpty())
+        {
+            return;
+        }
+        attackStrategy.attack(
+                plant,
+                targets,
+                world,
+                currentTick
+        );
+    }
     public AttackStrategy getAttackStrategy()
     {
-        return null;
+        return attackStrategy;
     }
     public void setAttackStrategy(
-            AttackStrategy attackStrategy)
+            AttackStrategy attackStrategy
+    )
     {
+        this.attackStrategy = attackStrategy;
+    }
+    public TargetingStrategy getTargetingStrategy()
+    {
+        return targetingStrategy;
+    }
+    public void setTargetingStrategy(
+            TargetingStrategy targetingStrategy
+    )
+    {
+        this.targetingStrategy = targetingStrategy;
     }
 }
 
@@ -953,12 +1005,14 @@ public class SunProductionAbility
 --- FILE: .\src\game\entity\plant\strategy\AttackStrategy.java ---
 package game.entity.plant.strategy;
 import game.entity.plant.Plant;
+import game.entity.zombie.Zombie;
 import game.world.GameWorld;
+import java.util.List;
 public interface AttackStrategy
-        extends PlantStrategy
 {
     void attack(
             Plant plant,
+            List<Zombie> targets,
             GameWorld world,
             long currentTick
     );
@@ -969,7 +1023,6 @@ package game.entity.plant.strategy;
 import game.entity.plant.Plant;
 import game.world.GameWorld;
 public interface ExplosionStrategy
-        extends PlantStrategy
 {
     void explode(
             Plant plant,
@@ -990,25 +1043,11 @@ public interface PlantFoodStrategy
     );
 }
 
---- FILE: .\src\game\entity\plant\strategy\PlantStrategy.java ---
-package game.entity.plant.strategy;
-import game.entity.plant.Plant;
-import game.world.GameWorld;
-public interface PlantStrategy
-{
-    void execute(
-            Plant plant,
-            GameWorld world,
-            long currentTick
-    );
-}
-
 --- FILE: .\src\game\entity\plant\strategy\SunProductionStrategy.java ---
 package game.entity.plant.strategy;
 import game.entity.plant.Plant;
 import game.world.GameWorld;
 public interface SunProductionStrategy
-        extends PlantStrategy
 {
     void produceSun(
             Plant plant,
@@ -1028,6 +1067,49 @@ public interface TargetingStrategy
             Plant plant,
             GameWorld world
     );
+}
+
+--- FILE: .\src\game\entity\registry\PlantDefinitionLoader.java ---
+package game.entity.plant.registry;
+public final class PlantDefinitionLoader
+{
+    private PlantDefinitionLoader()
+    {
+    }
+    public static void load()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\registry\PlantRegistry.java ---
+package game.entity.plant.registry;
+import app.enums.plant.PlantType;
+import game.entity.plant.PlantDefinition;
+import java.util.HashMap;
+import java.util.Map;
+public final class PlantRegistry
+{
+    private static final Map<
+            PlantType,
+            PlantDefinition
+            > DEFINITIONS =
+            new HashMap<>();
+    private PlantRegistry()
+    {
+    }
+    public static void register(
+            PlantDefinition definition)
+    {
+        DEFINITIONS.put(
+                definition.getType(),
+                definition
+        );
+    }
+    public static PlantDefinition get(
+            PlantType type)
+    {
+        return DEFINITIONS.get(type);
+    }
 }
 
 --- FILE: .\src\game\entity\sun\PlantSun.java ---
@@ -1279,6 +1361,84 @@ public class HunterZombie {
 --- FILE: .\src\game\entity\zombie\ice\Troglobite.java ---
 package game.entity.zombie.ice;
 public class Troglobite {
+}
+
+--- FILE: .\src\game\service\plant\PlantDefinitionBuilder.java ---
+package game.service.plant;
+import app.enums.plant.*;
+import game.entity.plant.*;
+public class PlantDefinitionBuilder
+{
+    private PlantType type;
+    private PlantCategory category;
+    private int sunCost;
+    private int maxHealth;
+    private int cooldown;
+    private PlantTags tags;
+    public PlantDefinitionBuilder type(
+            PlantType type)
+    {
+        this.type = type;
+        return this;
+    }
+    public PlantDefinitionBuilder category(
+            PlantCategory category)
+    {
+        this.category = category;
+        return this;
+    }
+    public PlantDefinitionBuilder sunCost(
+            int sunCost)
+    {
+        this.sunCost = sunCost;
+        return this;
+    }
+    public PlantDefinitionBuilder health(
+            int maxHealth)
+    {
+        this.maxHealth = maxHealth;
+        return this;
+    }
+    public PlantDefinitionBuilder cooldown(
+            int cooldown)
+    {
+        this.cooldown = cooldown;
+        return this;
+    }
+    public PlantDefinitionBuilder tags(
+            PlantTags tags)
+    {
+        this.tags = tags;
+        return this;
+    }
+    public PlantDefinition build()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\service\plant\PlantFactory.java ---
+package game.service.plant;
+import app.enums.plant.PlantState;
+import game.entity.plant.*;
+public final class PlantFactory
+{
+    private PlantFactory()
+    {
+    }
+    public static Plant create(
+            PlantDefinition definition)
+    {
+        Plant plant = new Plant();
+        plant.setStats(definition);
+        plant.setHealth(
+                new PlantHealth()
+        );
+        plant.setState(
+                PlantState.ALIVE
+        );
+        return plant;
+    }
 }
 
 --- FILE: .\src\game\service\sun\SunCollector.java ---

@@ -2,7 +2,9 @@ package game.entity.plant;
 
 
 import app.enums.plant.*;
+import game.entity.plant.ability.PlantAbility;
 
+import java.util.List;
 import java.util.Set;
 
 
@@ -16,6 +18,7 @@ public class PlantDefinition
     private int maxHealth; // Maximum health
     private int cooldown; // Cooldown in ticks
     private PlantTags tags; // Plant tags
+    private List<PlantAbility> abilities;
 
     // -> Methods
     // Returns plant type.
@@ -65,5 +68,10 @@ public class PlantDefinition
     {
         // TODO: implement
         return false;
+    }
+
+    public List<PlantAbility> getAbilities()
+    {
+        return abilities;
     }
 }

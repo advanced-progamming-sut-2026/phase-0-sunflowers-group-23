@@ -126,4 +126,12 @@ public class Plant
     {
         // TODO: implement
     }
+
+    public void setStats(PlantDefinition stats) {
+        this.stats = stats;
+    }
+
+    public void setHealth(PlantHealth health) {
+        this.health = health;
+    }
 }
