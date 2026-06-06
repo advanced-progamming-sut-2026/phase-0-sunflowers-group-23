@@ -6,14 +6,23 @@ void main() {
     }
 }
 
+--- FILE: .\src\app\controller\EnterMenuController.java ---
+package app.controller;
+public class EnterMenuController {
+}
+
 --- FILE: .\src\app\controller\SignupMenuController.java ---
 package app.controller;
 public class SignupMenuController {
 }
 
---- FILE: .\src\app\enums\Command.java ---
+--- FILE: .\src\app\enums\GameState.java ---
 package app.enums;
-public enum Command {
+public enum GameState
+{
+    RUNNING,
+    WON,
+    LOST
 }
 
 --- FILE: .\src\app\enums\LevelType.java ---
@@ -24,9 +33,144 @@ public enum LevelType {
     BOSS
 }
 
---- FILE: .\src\app\enums\PlantTag.java ---
+--- FILE: .\src\app\enums\Menu.java ---
 package app.enums;
-public enum PlantTag {
+import app.view.*;
+import java.util.Scanner;
+public enum Menu {
+    SignupMenu(new SignupMenu()),
+    MainMenu(new MainMenu()),
+    GameMenu(new GameMenu()),
+    EnterMenu(new EnterMenu())
+    ;
+    private final AppMenu menu;
+    Menu(AppMenu menu) {
+        this.menu = menu;
+    }
+    public void checkCommand(Scanner scanner){
+        this.menu.checkCommand(scanner);
+    }
+}
+
+--- FILE: .\src\app\enums\commands\Commands.java ---
+package app.enums.commands;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public interface Commands {
+    String getPattern();
+    default Matcher getMatcher(String input) {
+        Matcher matcher = Pattern.compile(getPattern()).matcher(input);
+        matcher.matches();
+        return matcher;
+    }
+    default boolean matches(String input) {
+        return getMatcher(input).matches();
+    }
+    default String getGroup(String input, String group) {
+        return getMatcher(input).group(group);
+    }
+}
+
+--- FILE: .\src\app\enums\commands\EnterMenuCommands.java ---
+package app.enums.commands;
+public enum EnterMenuCommands implements Commands{
+    ;
+    private final String pattern;
+    EnterMenuCommands(String pattern) {
+        this.pattern = pattern;
+    }
+    @Override
+    public String getPattern() {
+        return pattern;
+    }
+}
+
+--- FILE: .\src\app\enums\commands\GameMenuCommands.java ---
+package app.enums.commands;
+public enum GameMenuCommands implements Commands{
+    ;
+    private final String pattern;
+    GameMenuCommands(String pattern) {
+        this.pattern = pattern;
+    }
+    @Override
+    public String getPattern() {
+        return pattern;
+    }
+}
+
+--- FILE: .\src\app\enums\commands\GlobalCommand.java ---
+package app.enums.commands;
+public enum GlobalCommand implements Commands{
+    CHANGE_MENU("\\s*menu\\s+enter\\s+(?<name>.*?)\\s*"),
+    ;
+    private final String pattern;
+    GlobalCommand(String pattern) {
+        this.pattern = pattern;
+    }
+    @Override
+    public String getPattern() {
+        return pattern;
+    }
+}
+
+--- FILE: .\src\app\enums\commands\MainMenuCommands.java ---
+package app.enums.commands;
+public enum MainMenuCommands implements Commands{
+    ;
+    private final String pattern;
+    MainMenuCommands(String pattern) {
+        this.pattern = pattern;
+    }
+    @Override
+    public String getPattern() {
+        return pattern;
+    }
+}
+
+--- FILE: .\src\app\enums\commands\SignupMenuCommands.java ---
+package app.enums.commands;
+public enum SignupMenuCommands implements Commands{
+    ;
+    private final String pattern;
+    SignupMenuCommands(String pattern) {
+        this.pattern = pattern;
+    }
+    @Override
+    public String getPattern() {
+        return pattern;
+    }
+}
+
+--- FILE: .\src\app\enums\plant\PlantCategory.java ---
+package app.enums.plant;
+public enum PlantCategory
+{
+    SUN_PRODUCER,
+    SHOOTER,
+    LOBBER,
+    EXPLOSIVE,
+    MELEE_ATTACKER,
+    DEFENDER,
+    MODIFIER,
+    STRIKE_THROUGH,
+    HOMING,
+    MINT
+}
+
+--- FILE: .\src\app\enums\plant\PlantState.java ---
+package app.enums.plant;
+public enum PlantState
+{
+    ALIVE,
+    DEAD,
+    DISABLED
+}
+
+--- FILE: .\src\app\enums\plant\PlantTag.java ---
+package app.enums.plant;
+public enum PlantTag
+{
     DAY,
     NIGHT,
     SHROOM,
@@ -44,6 +188,16 @@ public enum PlantTag {
     MOVE_ZOMBIES,
     SUN,
     EXPLOSIVE
+}
+
+--- FILE: .\src\app\enums\plant\PlantType.java ---
+package app.enums.plant;
+public enum PlantType
+{
+    PEASHOOTER,
+    SUNFLOWER,
+    WALL_NUT,
+    POTATO_MINE
 }
 
 --- FILE: .\src\app\enums\sun\SunSourceType.java ---
@@ -103,9 +257,54 @@ package app.validator;
 public class AppValidator {
 }
 
+--- FILE: .\src\app\view\AppMenu.java ---
+package app.view;
+import java.util.Scanner;
+public interface AppMenu {
+    void checkCommand(Scanner scanner);
+    default void handleChangeMenu(String input){}
+    default void handleShowMenu(String input){}
+    default void handleExitMenu(String input){}
+}
+
+--- FILE: .\src\app\view\EnterMenu.java ---
+package app.view;
+import java.util.Scanner;
+public class EnterMenu implements AppMenu{
+    @Override
+    public void checkCommand(Scanner scanner) {}
+    private void handleLogin(String input){}
+    private void handleForgotPassword(String input){}
+}
+
+--- FILE: .\src\app\view\GameMenu.java ---
+package app.view;
+import java.util.Scanner;
+public class GameMenu implements AppMenu{
+    @Override
+    public void checkCommand(Scanner scanner) {
+    }
+    private void handleEnteringChapter(String input){}
+}
+
+--- FILE: .\src\app\view\MainMenu.java ---
+package app.view;
+import java.util.Scanner;
+public class MainMenu implements AppMenu{
+    @Override
+    public void checkCommand(Scanner scanner) {
+    }
+    private void handleLogout(String input){}
+}
+
 --- FILE: .\src\app\view\SignupMenu.java ---
 package app.view;
-public class SignupMenu {
+import java.util.Scanner;
+public class SignupMenu implements AppMenu{
+    @Override
+    public void checkCommand(Scanner scanner) {}
+    private void handleRegister(String input){}
+    private void handleSecurityQuestion(String input){}
 }
 
 --- FILE: .\src\common\Commands.java ---
@@ -307,19 +506,610 @@ package game.entity;
 public class Entity {
 }
 
---- FILE: .\src\game\entity\plant\Plant.java ---
-package game.entity.plant;
-public class Plant {
+--- FILE: .\src\game\entity\lawnmower\LawnMower.java ---
+package game.entity.lawnmower;
+public class LawnMower
+{
+    private int row;
+    private boolean used;
+    public int getRow()
+    {
+        return row;
+    }
+    public void setRow(int row)
+    {
+        this.row = row;
+    }
+    public boolean isUsed()
+    {
+        return used;
+    }
+    public void trigger()
+    {
+        used = true;
+    }
 }
 
---- FILE: .\src\game\entity\plant\behavior\SunProducer.java ---
-package game.entity.plant.behavior;
-import game.entity.sun.Sun;
-public interface SunProducer
+--- FILE: .\src\game\entity\plant\Plant.java ---
+package game.entity.plant;
+import app.enums.plant.PlantState;
+import app.enums.plant.PlantType;
+import common.model.Position;
+import game.entity.plant.ability.PlantAbility;
+import java.util.List;
+public class Plant
 {
-    Sun produceSun();
-    boolean canProduceSun();
-    Sun getWaitingSun();
+    private PlantDefinition stats;
+    private PlantHealth health;
+    private PlantLevel level;
+    private PlantFoodState plantFoodState;
+    private Position position;
+    private PlantState state;
+    private long plantedTick;
+    private List<PlantAbility> abilities;
+    public PlantDefinition getStats()
+    {
+        return null;
+    }
+    public PlantType getType()
+    {
+        return null;
+    }
+    public Position getPosition()
+    {
+        return null;
+    }
+    public void setPosition(Position position)
+    {
+    }
+    public int getCurrentHealth()
+    {
+        return 0;
+    }
+    public void takeDamage(int damage)
+    {
+    }
+    public void heal(int amount)
+    {
+    }
+    public boolean isAlive()
+    {
+        return false;
+    }
+    public int getLevel()
+    {
+        return 0;
+    }
+    public void levelUp()
+    {
+    }
+    public PlantState getState()
+    {
+        return null;
+    }
+    public void setState(PlantState state)
+    {
+    }
+    public long getPlantTick()
+    {
+        return 0;
+    }
+    public List<PlantAbility> getAbilities()
+    {
+        return null;
+    }
+    public void addAbility(PlantAbility ability)
+    {
+    }
+    public void removeAbility(PlantAbility ability)
+    {
+    }
+    public void setStats(PlantDefinition stats) {
+        this.stats = stats;
+    }
+    public void setHealth(PlantHealth health) {
+        this.health = health;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\PlantCooldown.java ---
+package game.entity.plant;
+public class PlantCooldown
+{
+    private long cooldownTicks;
+    private long lastPlantTick;
+    public boolean isAvailable(long currentTick)
+    {
+        return false;
+    }
+    public void startCooldown(long currentTick)
+    {
+    }
+    public void clearCooldown()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\plant\PlantDefinition.java ---
+package game.entity.plant;
+import app.enums.plant.*;
+import game.entity.plant.ability.PlantAbility;
+import java.util.List;
+import java.util.Set;
+public class PlantDefinition
+{
+    private PlantType type;
+    private PlantCategory category;
+    private int sunCost;
+    private int maxHealth;
+    private int cooldown;
+    private PlantTags tags;
+    private List<PlantAbility> abilities;
+    public PlantType getType()
+    {
+        return null;
+    }
+    public PlantCategory getCategory()
+    {
+        return null;
+    }
+    public int getSunCost()
+    {
+        return 0;
+    }
+    public int getMaxHealth()
+    {
+        return 0;
+    }
+    public int getCooldown()
+    {
+        return 0;
+    }
+    public PlantTags getTags()
+    {
+        return null;
+    }
+    public boolean hasTag(PlantTag tag)
+    {
+        return false;
+    }
+    public List<PlantAbility> getAbilities()
+    {
+        return abilities;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\PlantFoodState.java ---
+package game.entity.plant;
+public class PlantFoodState
+{
+    private boolean active;
+    private long startTick;
+    private long durationTicks;
+    public boolean isActive()
+    {
+        return false;
+    }
+    public void activate(long tick)
+    {
+    }
+    public void deactivate()
+    {
+    }
+    public long getStartTick()
+    {
+        return 0;
+    }
+    public long getDurationTicks()
+    {
+        return 0;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\PlantHealth.java ---
+package game.entity.plant;
+public class PlantHealth
+{
+    private int currentHealth;
+    private int maxHealth;
+    public int getCurrentHealth()
+    {
+        return 0;
+    }
+    public int getMaxHealth()
+    {
+        return 0;
+    }
+    public void takeDamage(int damage)
+    {
+    }
+    public void heal(int amount)
+    {
+    }
+    public boolean isDead()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\PlantLevel.java ---
+package game.entity.plant;
+public class PlantLevel
+{
+    private int level;
+    private int seedPackets;
+    private int requiredSeedPackets;
+    private int requiredCoins;
+    public int getLevel()
+    {
+        return 0;
+    }
+    public int getSeedPackets()
+    {
+        return 0;
+    }
+    public void addSeedPackets(int amount)
+    {
+    }
+    public boolean canUpgrade()
+    {
+        return false;
+    }
+    public void levelUp()
+    {
+    }
+    public int getRequiredSeedPackets()
+    {
+        return 0;
+    }
+    public int getRequiredCoins()
+    {
+        return 0;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\PlantTags.java ---
+package game.entity.plant;
+import app.enums.plant.*;
+import java.util.Set;
+public class PlantTags
+{
+    private Set<PlantTag> tags;
+    public boolean hasTag(PlantTag tag)
+    {
+        return false;
+    }
+    public void addTag(PlantTag tag)
+    {
+    }
+    public void removeTag(PlantTag tag)
+    {
+    }
+    public Set<PlantTag> getTags()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\AbstractPlantAbility.java ---
+package game.entity.plant.ability;
+import game.entity.plant.Plant;
+import game.world.GameWorld;
+public abstract class AbstractPlantAbility
+        implements PlantAbility
+{
+    @Override
+    public void update(
+            Plant plant,
+            GameWorld world,
+            long currentTick
+    )
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\ArmingAbility.java ---
+package game.entity.plant.ability;
+public class ArmingAbility
+        extends PassiveAbility
+{
+    private boolean armed;
+    private long armDuration;
+    public void arm()
+    {
+    }
+    public boolean isArmed()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\AttackAbility.java ---
+package game.entity.plant.ability;
+import game.entity.plant.Plant;
+import game.entity.plant.strategy.AttackStrategy;
+import game.entity.plant.strategy.TargetingStrategy;
+import game.entity.zombie.Zombie;
+import game.world.GameWorld;
+import java.util.List;
+public class AttackAbility
+        extends AbstractPlantAbility
+{
+    private TargetingStrategy targetingStrategy;
+    private AttackStrategy attackStrategy;
+    @Override
+    public void update(
+            Plant plant,
+            GameWorld world,
+            long currentTick
+    )
+    {
+        List<Zombie> targets =
+                targetingStrategy.selectTargets(
+                        plant,
+                        world
+                );
+        if (targets.isEmpty())
+        {
+            return;
+        }
+        attackStrategy.attack(
+                plant,
+                targets,
+                world,
+                currentTick
+        );
+    }
+    public AttackStrategy getAttackStrategy()
+    {
+        return attackStrategy;
+    }
+    public void setAttackStrategy(
+            AttackStrategy attackStrategy
+    )
+    {
+        this.attackStrategy = attackStrategy;
+    }
+    public TargetingStrategy getTargetingStrategy()
+    {
+        return targetingStrategy;
+    }
+    public void setTargetingStrategy(
+            TargetingStrategy targetingStrategy
+    )
+    {
+        this.targetingStrategy = targetingStrategy;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\AuraAbility.java ---
+package game.entity.plant.ability;
+public class AuraAbility
+        extends PassiveAbility
+{
+    public void applyAura()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\ChargeAbility.java ---
+package game.entity.plant.ability;
+public class ChargeAbility
+        extends PassiveAbility
+{
+    private long chargeStartTick;
+    private long chargeDuration;
+    private boolean charged;
+    public void startCharge()
+    {
+    }
+    public void stopCharge()
+    {
+    }
+    public boolean isCharged()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\ExplodeAbility.java ---
+package game.entity.plant.ability;
+import game.entity.plant.strategy.ExplosionStrategy;
+public class ExplodeAbility
+        extends AbstractPlantAbility
+{
+    private ExplosionStrategy strategy;
+    public void explode()
+    {
+    }
+    public ExplosionStrategy getStrategy()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\PassiveAbility.java ---
+package game.entity.plant.ability;
+public abstract class PassiveAbility
+        extends AbstractPlantAbility
+{
+}
+
+--- FILE: .\src\game\entity\plant\ability\PlantAbility.java ---
+package game.entity.plant.ability;
+import game.entity.plant.Plant;
+import game.world.GameWorld;
+public interface PlantAbility
+{
+    void update(
+            Plant plant,
+            GameWorld gameWorld,
+            long currentTick);
+}
+
+--- FILE: .\src\game\entity\plant\ability\PlantFoodAbility.java ---
+package game.entity.plant.ability;
+import game.entity.plant.strategy.PlantFoodStrategy;
+public class PlantFoodAbility
+        extends AbstractPlantAbility
+{
+    private PlantFoodStrategy strategy;
+    public void activate()
+    {
+    }
+    public void deactivate()
+    {
+    }
+    public boolean isExecuting()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\ProjectileModifierAbility.java ---
+package game.entity.plant.ability;
+public class ProjectileModifierAbility
+        extends PassiveAbility
+{
+    public void modifyProjectiles()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\RedirectZombieAbility.java ---
+package game.entity.plant.ability;
+public class RedirectZombieAbility
+        extends PassiveAbility
+{
+    public void redirectZombies()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\plant\ability\SunProductionAbility.java ---
+package game.entity.plant.ability;
+import game.entity.plant.strategy.SunProductionStrategy;
+public class SunProductionAbility
+        extends AbstractPlantAbility
+{
+    private SunProductionStrategy strategy;
+    public void produceSun()
+    {
+    }
+    public SunProductionStrategy getStrategy()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\strategy\AttackStrategy.java ---
+package game.entity.plant.strategy;
+import game.entity.plant.Plant;
+import game.entity.zombie.Zombie;
+import game.world.GameWorld;
+import java.util.List;
+public interface AttackStrategy
+{
+    void attack(
+            Plant plant,
+            List<Zombie> targets,
+            GameWorld world,
+            long currentTick
+    );
+}
+
+--- FILE: .\src\game\entity\plant\strategy\ExplosionStrategy.java ---
+package game.entity.plant.strategy;
+import game.entity.plant.Plant;
+import game.world.GameWorld;
+public interface ExplosionStrategy
+{
+    void explode(
+            Plant plant,
+            GameWorld world
+    );
+}
+
+--- FILE: .\src\game\entity\plant\strategy\PlantFoodStrategy.java ---
+package game.entity.plant.strategy;
+import game.entity.plant.Plant;
+import game.world.GameWorld;
+public interface PlantFoodStrategy
+{
+    void activate(
+            Plant plant,
+            GameWorld world,
+            long currentTick
+    );
+}
+
+--- FILE: .\src\game\entity\plant\strategy\SunProductionStrategy.java ---
+package game.entity.plant.strategy;
+import game.entity.plant.Plant;
+import game.world.GameWorld;
+public interface SunProductionStrategy
+{
+    void produceSun(
+            Plant plant,
+            GameWorld world
+    );
+}
+
+--- FILE: .\src\game\entity\plant\strategy\TargetingStrategy.java ---
+package game.entity.plant.strategy;
+import game.entity.plant.Plant;
+import game.entity.zombie.Zombie;
+import game.world.GameWorld;
+import java.util.List;
+public interface TargetingStrategy
+{
+    List<Zombie> selectTargets(
+            Plant plant,
+            GameWorld world
+    );
+}
+
+--- FILE: .\src\game\entity\registry\PlantDefinitionLoader.java ---
+package game.entity.plant.registry;
+public final class PlantDefinitionLoader
+{
+    private PlantDefinitionLoader()
+    {
+    }
+    public static void load()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\registry\PlantRegistry.java ---
+package game.entity.plant.registry;
+import app.enums.plant.PlantType;
+import game.entity.plant.PlantDefinition;
+import java.util.HashMap;
+import java.util.Map;
+public final class PlantRegistry
+{
+    private static final Map<
+            PlantType,
+            PlantDefinition
+            > DEFINITIONS =
+            new HashMap<>();
+    private PlantRegistry()
+    {
+    }
+    public static void register(
+            PlantDefinition definition)
+    {
+        DEFINITIONS.put(
+                definition.getType(),
+                definition
+        );
+    }
+    public static PlantDefinition get(
+            PlantType type)
+    {
+        return DEFINITIONS.get(type);
+    }
 }
 
 --- FILE: .\src\game\entity\sun\PlantSun.java ---
@@ -425,6 +1215,59 @@ public abstract class Sun
     public abstract boolean isCollectable();
 }
 
+--- FILE: .\src\game\entity\wave\Wave.java ---
+package game.entity.wave;
+import game.entity.zombie.Zombie;
+import java.util.ArrayList;
+import java.util.List;
+public class Wave
+{
+    private int number;
+    private int difficulty;
+    private boolean finalWave;
+    private List<Zombie> zombies;
+    public Wave()
+    {
+        this.zombies = new ArrayList<>();
+    }
+    public int getNumber()
+    {
+        return number;
+    }
+    public void setNumber(int number)
+    {
+        this.number = number;
+    }
+    public int getDifficulty()
+    {
+        return difficulty;
+    }
+    public void setDifficulty(int difficulty)
+    {
+        this.difficulty = difficulty;
+    }
+    public boolean isFinalWave()
+    {
+        return finalWave;
+    }
+    public void setFinalWave(boolean finalWave)
+    {
+        this.finalWave = finalWave;
+    }
+    public List<Zombie> getZombies()
+    {
+        return zombies;
+    }
+    public void addZombie(Zombie zombie)
+    {
+        zombies.add(zombie);
+    }
+    public void removeZombie(Zombie zombie)
+    {
+        zombies.remove(zombie);
+    }
+}
+
 --- FILE: .\src\game\entity\zombie\Zombie.java ---
 package game.entity.zombie;
 public class Zombie {
@@ -518,6 +1361,84 @@ public class HunterZombie {
 --- FILE: .\src\game\entity\zombie\ice\Troglobite.java ---
 package game.entity.zombie.ice;
 public class Troglobite {
+}
+
+--- FILE: .\src\game\service\plant\PlantDefinitionBuilder.java ---
+package game.service.plant;
+import app.enums.plant.*;
+import game.entity.plant.*;
+public class PlantDefinitionBuilder
+{
+    private PlantType type;
+    private PlantCategory category;
+    private int sunCost;
+    private int maxHealth;
+    private int cooldown;
+    private PlantTags tags;
+    public PlantDefinitionBuilder type(
+            PlantType type)
+    {
+        this.type = type;
+        return this;
+    }
+    public PlantDefinitionBuilder category(
+            PlantCategory category)
+    {
+        this.category = category;
+        return this;
+    }
+    public PlantDefinitionBuilder sunCost(
+            int sunCost)
+    {
+        this.sunCost = sunCost;
+        return this;
+    }
+    public PlantDefinitionBuilder health(
+            int maxHealth)
+    {
+        this.maxHealth = maxHealth;
+        return this;
+    }
+    public PlantDefinitionBuilder cooldown(
+            int cooldown)
+    {
+        this.cooldown = cooldown;
+        return this;
+    }
+    public PlantDefinitionBuilder tags(
+            PlantTags tags)
+    {
+        this.tags = tags;
+        return this;
+    }
+    public PlantDefinition build()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\service\plant\PlantFactory.java ---
+package game.service.plant;
+import app.enums.plant.PlantState;
+import game.entity.plant.*;
+public final class PlantFactory
+{
+    private PlantFactory()
+    {
+    }
+    public static Plant create(
+            PlantDefinition definition)
+    {
+        Plant plant = new Plant();
+        plant.setStats(definition);
+        plant.setHealth(
+                new PlantHealth()
+        );
+        plant.setState(
+                PlantState.ALIVE
+        );
+        return plant;
+    }
 }
 
 --- FILE: .\src\game\service\sun\SunCollector.java ---
@@ -626,44 +1547,127 @@ public class SunSpawner
 --- FILE: .\src\game\world\GameWorld.java ---
 package game.world;
 import game.entity.sun.Sun;
+import game.world.plyerGround.Grid;
 import java.util.ArrayList;
 import java.util.List;
 public class GameWorld
 {
     private int sunAmount;
     private List<Sun> suns;
-    public GameWorld()
-    {
-        this.suns = new ArrayList<>();
-    }
+    private Grid grid;
+    private WorldRule worldRule;
     public int getSunAmount()
     {
-        return sunAmount;
+        return 0;
     }
     public void addSunAmount(int amount)
     {
-        this.sunAmount += amount;
     }
     public void removeSunAmount(int amount)
     {
-        this.sunAmount -= amount;
     }
     public List<Sun> getSuns()
     {
-        return suns;
+        return null;
     }
     public void addSun(Sun sun)
     {
-        suns.add(sun);
     }
     public void removeSun(Sun sun)
     {
-        suns.remove(sun);
+    }
+    public Grid getGrid()
+    {
+        return null;
+    }
+    public WorldRule getWorldRule()
+    {
+        return null;
     }
 }
 
---- FILE: .\src\game\world\Grid.java ---
+--- FILE: .\src\game\world\WorldRule.java ---
 package game.world;
-public class Grid {
+public interface WorldRule
+{
+}
+
+--- FILE: .\src\game\world\plyerGround\BlockedCellType.java ---
+package game.world.plyerGround;
+public class BlockedCellType implements CellType
+{
+    @Override
+    public boolean isPlantable()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\world\plyerGround\Cell.java ---
+package game.world.plyerGround;
+import common.model.Position;
+public class Cell
+{
+    private Position position;
+    private CellType type;
+    public Position getPosition()
+    {
+        return null;
+    }
+    public CellType getType()
+    {
+        return null;
+    }
+    public void setType(CellType type)
+    {
+    }
+    public boolean isPlantable()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\world\plyerGround\CellType.java ---
+package game.world.plyerGround;
+public interface CellType
+{
+    boolean isPlantable();
+}
+
+--- FILE: .\src\game\world\plyerGround\Grid.java ---
+package game.world.plyerGround;
+import java.util.List;
+public class Grid
+{
+    private int rowCount;
+    private int columnCount;
+    private List<Cell> cells;
+    public int getRowCount()
+    {
+        return 0;
+    }
+    public int getColumnCount()
+    {
+        return 0;
+    }
+    public Cell getCell(int row, int column)
+    {
+        return null;
+    }
+    public List<Cell> getCells()
+    {
+        return null;
+    }
+}
+
+--- FILE: .\src\game\world\plyerGround\NormalCellType.java ---
+package game.world.plyerGround;
+public class NormalCellType implements CellType
+{
+    @Override
+    public boolean isPlantable()
+    {
+        return true;
+    }
 }
 

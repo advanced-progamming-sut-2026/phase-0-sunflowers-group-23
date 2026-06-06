@@ -1,6 +1,7 @@
-package app.enums;
+package app.enums.plant;
 
-public enum PlantTag {
+public enum PlantTag
+{
     DAY,
     NIGHT,
     SHROOM,
