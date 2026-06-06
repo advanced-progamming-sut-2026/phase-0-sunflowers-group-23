@@ -142,6 +142,19 @@ public enum SignupMenuCommands implements Commands{
     }
 }
 
+--- FILE: .\src\app\enums\effect\EffectType.java ---
+package app.enums.effect;
+public enum EffectType
+{
+    SLOW,
+    FREEZE,
+    STUN,
+    BURN,
+    POISON,
+    CHARM,
+    SHOCK
+}
+
 --- FILE: .\src\app\enums\plant\PlantCategory.java ---
 package app.enums.plant;
 public enum PlantCategory
@@ -404,6 +417,18 @@ package game.engine;
 public class SpawningSystem {
 }
 
+--- FILE: .\src\game\engine\system\effect\EffectSimulationSystem.java ---
+package game.engine.system.effect;
+import game.engine.time.TickSystem;
+public class EffectSimulationSystem
+        implements TickSystem
+{
+    @Override
+    public void update()
+    {
+    }
+}
+
 --- FILE: .\src\game\engine\system\plant\PlantSimulationSystem.java ---
 package game.engine.system.plant;
 import game.engine.time.TickSystem;
@@ -504,6 +529,119 @@ public interface TickSystem
 --- FILE: .\src\game\entity\Entity.java ---
 package game.entity;
 public class Entity {
+}
+
+--- FILE: .\src\game\entity\effect\BurnEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class BurnEffect
+        extends TimedEffect
+{
+    private int damagePerTick;
+    public int getDamagePerTick()
+    {
+        return damagePerTick;
+    }
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\CharmEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class CharmEffect
+        extends TimedEffect
+{
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\Effect.java ---
+package game.entity.effect;
+import app.enums.effect.EffectType;
+import game.entity.plant.Plant;
+public abstract class Effect
+{
+    public EffectType type;
+    public abstract void apply(Plant plant);
+}
+
+--- FILE: .\src\game\entity\effect\FreezeEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class FreezeEffect
+        extends TimedEffect
+{
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\PermanentEffect.java ---
+package game.entity.effect;
+public abstract class PermanentEffect
+        extends Effect
+{
+}
+
+--- FILE: .\src\game\entity\effect\PoisonEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class PoisonEffect
+        extends TimedEffect
+{
+    private int damagePerTick;
+    public int getDamagePerTick()
+    {
+        return damagePerTick;
+    }
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\SlowEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class SlowEffect
+        extends TimedEffect
+{
+    private double multiplier;
+    public double getMultiplier()
+    {
+        return multiplier;
+    }
+    @Override
+    public void apply(Plant plant)
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\StunEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class StunEffect
+        extends TimedEffect
+{
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\TimedEffect.java ---
+package game.entity.effect;
+public abstract class TimedEffect
+        extends Effect
+{
+    protected long startTick;
+    protected long durationTicks;
+    public boolean isExpired(long currentTick)
+    {
+        return currentTick >=
+                startTick + durationTicks;
+    }
 }
 
 --- FILE: .\src\game\entity\lawnmower\LawnMower.java ---
