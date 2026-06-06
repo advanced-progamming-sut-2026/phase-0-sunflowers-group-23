@@ -1,5 +1,6 @@
-package game.entity.sun;
+package game.service.sun;
 
+import game.engine.time.GameClock;
 import game.world.GameWorld;
 
 // >>> Decides when a new sky sun should appear.
@@ -8,6 +9,7 @@ public class SunDropScheduler
     // -> Properties
     private GameWorld gameWorld; // Current game world
     private long lastSpawnTick; // Last spawn time
+    private GameClock gameClock;
 
     // -> Methods
     // Checks spawn condition.
