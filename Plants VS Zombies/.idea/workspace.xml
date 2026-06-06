@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="The first implementation of the plant concept in the game">
-      <change afterPath="$PROJECT_DIR$/src/game/entity/registry/PlantDefinitionLoader.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/entity/registry/PlantRegistry.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/service/plant/PlantDefinitionBuilder.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/game/service/plant/PlantFactory.java" afterDir="false" />
+    <list default="true" id="1f78579b-4f22-4514-8330-07e5ca649687" name="Changes" comment="Completion of the implementation of the plant concept">
+      <change afterPath="$PROJECT_DIR$/src/app/enums/greenhouse/GreenhousePlantType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/app/service/greenhouse/GreenhouseService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/greenhouse/Greenhouse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/greenhouse/GreenhousePlant.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/greenhouse/GreenhousePot.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/game/entity/greenhouse/PlantBoostInventory.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/my_project_code_compact.txt" beforeDir="false" afterPath="$PROJECT_DIR$/my_project_code_compact.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/plant/Plant.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/plant/Plant.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/game/entity/plant/PlantDefinition.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/entity/plant/PlantDefinition.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,20 +53,21 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;project-structure&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies/src/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "project-structure",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies",
+    "onboarding.tips.debug.path": "E:/Sharif_Univercity/code/AP/Project/ProjectAp/Plants VS Zombies/src/Main.java",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -131,7 +132,28 @@
       <option name="presentableId" value="LOCAL‎−۰۰۰۰۷" />
       <updated>1780729837445</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL‎−۰۰۰۰۸" summary="Update on the plants section">
+      <option name="closed" value="true" />
+      <created>1780733597732</created>
+      <option name="number" value="LOCAL‎−۰۰۰۰۸" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۰۸" />
+      <updated>1780733597732</updated>
+    </task>
+    <task id="LOCAL‎−۰۰۰۰۹" summary="Adding effects to the game">
+      <option name="closed" value="true" />
+      <created>1780735200223</created>
+      <option name="number" value="LOCAL‎−۰۰۰۰۹" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۰۹" />
+      <updated>1780735200223</updated>
+    </task>
+    <task id="LOCAL‎−۰۰۰۱۰" summary="Completion of the implementation of the plant concept">
+      <option name="closed" value="true" />
+      <created>1780737570839</created>
+      <option name="number" value="LOCAL‎−۰۰۰۱۰" />
+      <option name="presentableId" value="LOCAL‎−۰۰۰۱۰" />
+      <updated>1780737570839</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -152,6 +174,9 @@
     <MESSAGE value="Building a zombie attack mechanism (still incomplete due to dependency on zombie classes)" />
     <MESSAGE value="Building an initial playground for future expansion" />
     <MESSAGE value="The first implementation of the plant concept in the game" />
-    <option name="LAST_COMMIT_MESSAGE" value="The first implementation of the plant concept in the game" />
+    <MESSAGE value="Update on the plants section" />
+    <MESSAGE value="Adding effects to the game" />
+    <MESSAGE value="Completion of the implementation of the plant concept" />
+    <option name="LAST_COMMIT_MESSAGE" value="Completion of the implementation of the plant concept" />
   </component>
 </project>

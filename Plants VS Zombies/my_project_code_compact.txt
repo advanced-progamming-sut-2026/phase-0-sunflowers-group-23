@@ -142,6 +142,27 @@ public enum SignupMenuCommands implements Commands{
     }
 }
 
+--- FILE: .\src\app\enums\effect\EffectType.java ---
+package app.enums.effect;
+public enum EffectType
+{
+    SLOW,
+    FREEZE,
+    STUN,
+    BURN,
+    POISON,
+    CHARM,
+    SHOCK
+}
+
+--- FILE: .\src\app\enums\greenhouse\GreenhousePlantType.java ---
+package app.enums.greenhouse;
+public enum GreenhousePlantType
+{
+    MARIGOLD,
+    BOOST_PLANT
+}
+
 --- FILE: .\src\app\enums\plant\PlantCategory.java ---
 package app.enums.plant;
 public enum PlantCategory
@@ -250,6 +271,66 @@ public class Repository {
 --- FILE: .\src\app\service\AppService.java ---
 package app.service;
 public class AppService {
+}
+
+--- FILE: .\src\app\service\greenhouse\GreenhouseService.java ---
+package app.service.greenhouse;
+import game.entity.greenhouse.*;
+public class GreenhouseService
+{
+    private Greenhouse greenhouse;
+    private PlantBoostInventory boostInventory;
+    public void showGreenhouse()
+    {
+    }
+    public boolean unlockPot(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean plant(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean collect(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean grow(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public int calculateGrowCost(
+            GreenhousePlant plant
+    )
+    {
+        return 0;
+    }
+    public boolean canPlant(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
+    public boolean canCollect(
+            int x,
+            int y
+    )
+    {
+        return false;
+    }
 }
 
 --- FILE: .\src\app\validator\AppValidator.java ---
@@ -404,6 +485,18 @@ package game.engine;
 public class SpawningSystem {
 }
 
+--- FILE: .\src\game\engine\system\effect\EffectSimulationSystem.java ---
+package game.engine.system.effect;
+import game.engine.time.TickSystem;
+public class EffectSimulationSystem
+        implements TickSystem
+{
+    @Override
+    public void update()
+    {
+    }
+}
+
 --- FILE: .\src\game\engine\system\plant\PlantSimulationSystem.java ---
 package game.engine.system.plant;
 import game.engine.time.TickSystem;
@@ -504,6 +597,243 @@ public interface TickSystem
 --- FILE: .\src\game\entity\Entity.java ---
 package game.entity;
 public class Entity {
+}
+
+--- FILE: .\src\game\entity\effect\BurnEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class BurnEffect
+        extends TimedEffect
+{
+    private int damagePerTick;
+    public int getDamagePerTick()
+    {
+        return damagePerTick;
+    }
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\CharmEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class CharmEffect
+        extends TimedEffect
+{
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\Effect.java ---
+package game.entity.effect;
+import app.enums.effect.EffectType;
+import game.entity.plant.Plant;
+public abstract class Effect
+{
+    public EffectType type;
+    public abstract void apply(Plant plant);
+}
+
+--- FILE: .\src\game\entity\effect\FreezeEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class FreezeEffect
+        extends TimedEffect
+{
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\PermanentEffect.java ---
+package game.entity.effect;
+public abstract class PermanentEffect
+        extends Effect
+{
+}
+
+--- FILE: .\src\game\entity\effect\PoisonEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class PoisonEffect
+        extends TimedEffect
+{
+    private int damagePerTick;
+    public int getDamagePerTick()
+    {
+        return damagePerTick;
+    }
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\SlowEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class SlowEffect
+        extends TimedEffect
+{
+    private double multiplier;
+    public double getMultiplier()
+    {
+        return multiplier;
+    }
+    @Override
+    public void apply(Plant plant)
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\StunEffect.java ---
+package game.entity.effect;
+import game.entity.plant.Plant;
+public class StunEffect
+        extends TimedEffect
+{
+    @Override
+    public void apply(Plant plant) {
+    }
+}
+
+--- FILE: .\src\game\entity\effect\TimedEffect.java ---
+package game.entity.effect;
+public abstract class TimedEffect
+        extends Effect
+{
+    protected long startTick;
+    protected long durationTicks;
+    public boolean isExpired(long currentTick)
+    {
+        return currentTick >=
+                startTick + durationTicks;
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\Greenhouse.java ---
+package game.entity.greenhouse;
+import java.util.List;
+public class Greenhouse
+{
+    private List<GreenhousePot> pots;
+    public List<GreenhousePot> getPots()
+    {
+        return pots;
+    }
+    public GreenhousePot getPot(
+            int x,
+            int y
+    )
+    {
+        return null;
+    }
+    public int getPotCount()
+    {
+        return 0;
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\GreenhousePlant.java ---
+package game.entity.greenhouse;
+import app.enums.greenhouse.GreenhousePlantType;
+import app.enums.plant.PlantType;
+import java.time.LocalDateTime;
+public class GreenhousePlant
+{
+    private GreenhousePlantType greenhouseType;
+    private PlantType plantType;
+    private LocalDateTime plantedAt;
+    private LocalDateTime readyAt;
+    public GreenhousePlantType getGreenhouseType()
+    {
+        return greenhouseType;
+    }
+    public PlantType getPlantType()
+    {
+        return plantType;
+    }
+    public LocalDateTime getPlantedAt()
+    {
+        return plantedAt;
+    }
+    public LocalDateTime getReadyAt()
+    {
+        return readyAt;
+    }
+    public boolean isReady()
+    {
+        return false;
+    }
+    public long getRemainingHours()
+    {
+        return 0;
+    }
+    public void completeGrowth()
+    {
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\GreenhousePot.java ---
+package game.entity.greenhouse;
+import common.model.Position;
+public class GreenhousePot
+{
+    private Position position;
+    private boolean unlocked;
+    private GreenhousePlant plant;
+    public Position getPosition()
+    {
+        return position;
+    }
+    public boolean isUnlocked()
+    {
+        return unlocked;
+    }
+    public void unlock()
+    {
+    }
+    public GreenhousePlant getPlant()
+    {
+        return plant;
+    }
+    public void setPlant(
+            GreenhousePlant plant
+    )
+    {
+        this.plant = plant;
+    }
+    public boolean isEmpty()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\greenhouse\PlantBoostInventory.java ---
+package game.entity.greenhouse;
+import app.enums.plant.PlantType;
+import java.util.Set;
+public class PlantBoostInventory
+{
+    private Set<PlantType> boostedPlants;
+    public boolean hasBoost(
+            PlantType plantType
+    )
+    {
+        return false;
+    }
+    public void addBoost(
+            PlantType plantType
+    )
+    {
+    }
+    public boolean consumeBoost(
+            PlantType plantType
+    )
+    {
+        return false;
+    }
 }
 
 --- FILE: .\src\game\entity\lawnmower\LawnMower.java ---
@@ -1002,6 +1332,66 @@ public class SunProductionAbility
     }
 }
 
+--- FILE: .\src\game\entity\plant\seedpacket\SeedBank.java ---
+package game.entity.plant.seedpacket;
+import java.util.List;
+public class SeedBank
+{
+    private List<SeedPacket> packets;
+    private int capacity;
+    public List<SeedPacket> getPackets()
+    {
+        return packets;
+    }
+    public void addPacket(SeedPacket packet)
+    {
+    }
+    public void removePacket(SeedPacket packet)
+    {
+    }
+    public int getPacketCount()
+    {
+        return 0;
+    }
+    public boolean isFull()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\seedpacket\SeedPacket.java ---
+package game.entity.plant.seedpacket;
+import app.enums.plant.PlantType;
+import game.entity.plant.PlantCooldown;
+public class SeedPacket
+{
+    private PlantType plantType;
+    private PlantCooldown cooldown;
+    public PlantType getPlantType()
+    {
+        return plantType;
+    }
+    public void setPlantType(PlantType plantType)
+    {
+        this.plantType = plantType;
+    }
+    public PlantCooldown getCooldown()
+    {
+        return cooldown;
+    }
+    public void setCooldown(PlantCooldown cooldown)
+    {
+        this.cooldown = cooldown;
+    }
+    public boolean isAvailable(long currentTick)
+    {
+        return false;
+    }
+    public void startCooldown(long currentTick)
+    {
+    }
+}
+
 --- FILE: .\src\game\entity\plant\strategy\AttackStrategy.java ---
 package game.entity.plant.strategy;
 import game.entity.plant.Plant;
@@ -1067,6 +1457,44 @@ public interface TargetingStrategy
             Plant plant,
             GameWorld world
     );
+}
+
+--- FILE: .\src\game\entity\plantfood\PlantFoodInventory.java ---
+package game.entity.plant;
+public class PlantFoodInventory
+{
+    private static final int MAX_AMOUNT = 3;
+    private int amount;
+    public int getAmount()
+    {
+        return amount;
+    }
+    public void setAmount(int amount)
+    {
+        this.amount = amount;
+    }
+    public int getMaxAmount()
+    {
+        return MAX_AMOUNT;
+    }
+    public boolean isFull()
+    {
+        return false;
+    }
+    public boolean hasPlantFood()
+    {
+        return false;
+    }
+    public void addPlantFood()
+    {
+    }
+    public boolean consumePlantFood()
+    {
+        return false;
+    }
+    public void clear()
+    {
+    }
 }
 
 --- FILE: .\src\game\entity\registry\PlantDefinitionLoader.java ---
@@ -1438,6 +1866,76 @@ public final class PlantFactory
                 PlantState.ALIVE
         );
         return plant;
+    }
+}
+
+--- FILE: .\src\game\service\plant\PlantFoodService.java ---
+package game.service.plant;
+import game.entity.plant.Plant;
+import game.entity.plant.PlantFoodInventory;
+import game.world.GameWorld;
+public class PlantFoodService
+{
+    private GameWorld gameWorld;
+    private PlantFoodInventory inventory;
+    public PlantFoodInventory getInventory()
+    {
+        return inventory;
+    }
+    public void collectPlantFood()
+    {
+    }
+    public boolean activatePlantFood(Plant plant)
+    {
+        return false;
+    }
+    public boolean canUsePlantFood(Plant plant)
+    {
+        return false;
+    }
+    public void consumePlantFood()
+    {
+    }
+}
+
+--- FILE: .\src\game\service\plant\PlantPlacementService.java ---
+package game.service.plant;
+import app.enums.plant.PlantType;
+import common.model.Position;
+import game.world.GameWorld;
+public class PlantPlacementService {
+    public boolean canPlant(PlantType type, Position position, GameWorld world)
+    {
+        return true;
+    }
+}
+
+--- FILE: .\src\game\service\plant\SeedPacketService.java ---
+package game.service.plant;
+import app.enums.plant.PlantType;
+import game.entity.plant.seedpacket.SeedBank;
+import game.entity.plant.seedpacket.SeedPacket;
+public class SeedPacketService
+{
+    private SeedBank seedBank;
+    public SeedBank getSeedBank()
+    {
+        return seedBank;
+    }
+    public SeedPacket findPacket(PlantType plantType)
+    {
+        return null;
+    }
+    public boolean canPlant(
+            PlantType plantType,
+            long currentTick)
+    {
+        return false;
+    }
+    public void registerPlanting(
+            PlantType plantType,
+            long currentTick)
+    {
     }
 }
 

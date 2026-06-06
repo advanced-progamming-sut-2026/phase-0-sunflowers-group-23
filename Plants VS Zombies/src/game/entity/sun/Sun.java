@@ -7,7 +7,6 @@ import common.model.Position;
 public abstract class Sun
 {
     // -> Properties
-
     protected SunType type; // Sun type
     protected SunState state; // Current state
     protected SunSourceType sourceType;
