@@ -1140,6 +1140,66 @@ public class SunProductionAbility
     }
 }
 
+--- FILE: .\src\game\entity\plant\seedpacket\SeedBank.java ---
+package game.entity.plant.seedpacket;
+import java.util.List;
+public class SeedBank
+{
+    private List<SeedPacket> packets;
+    private int capacity;
+    public List<SeedPacket> getPackets()
+    {
+        return packets;
+    }
+    public void addPacket(SeedPacket packet)
+    {
+    }
+    public void removePacket(SeedPacket packet)
+    {
+    }
+    public int getPacketCount()
+    {
+        return 0;
+    }
+    public boolean isFull()
+    {
+        return false;
+    }
+}
+
+--- FILE: .\src\game\entity\plant\seedpacket\SeedPacket.java ---
+package game.entity.plant.seedpacket;
+import app.enums.plant.PlantType;
+import game.entity.plant.PlantCooldown;
+public class SeedPacket
+{
+    private PlantType plantType;
+    private PlantCooldown cooldown;
+    public PlantType getPlantType()
+    {
+        return plantType;
+    }
+    public void setPlantType(PlantType plantType)
+    {
+        this.plantType = plantType;
+    }
+    public PlantCooldown getCooldown()
+    {
+        return cooldown;
+    }
+    public void setCooldown(PlantCooldown cooldown)
+    {
+        this.cooldown = cooldown;
+    }
+    public boolean isAvailable(long currentTick)
+    {
+        return false;
+    }
+    public void startCooldown(long currentTick)
+    {
+    }
+}
+
 --- FILE: .\src\game\entity\plant\strategy\AttackStrategy.java ---
 package game.entity.plant.strategy;
 import game.entity.plant.Plant;
@@ -1205,6 +1265,44 @@ public interface TargetingStrategy
             Plant plant,
             GameWorld world
     );
+}
+
+--- FILE: .\src\game\entity\plantfood\PlantFoodInventory.java ---
+package game.entity.plant;
+public class PlantFoodInventory
+{
+    private static final int MAX_AMOUNT = 3;
+    private int amount;
+    public int getAmount()
+    {
+        return amount;
+    }
+    public void setAmount(int amount)
+    {
+        this.amount = amount;
+    }
+    public int getMaxAmount()
+    {
+        return MAX_AMOUNT;
+    }
+    public boolean isFull()
+    {
+        return false;
+    }
+    public boolean hasPlantFood()
+    {
+        return false;
+    }
+    public void addPlantFood()
+    {
+    }
+    public boolean consumePlantFood()
+    {
+        return false;
+    }
+    public void clear()
+    {
+    }
 }
 
 --- FILE: .\src\game\entity\registry\PlantDefinitionLoader.java ---
@@ -1576,6 +1674,76 @@ public final class PlantFactory
                 PlantState.ALIVE
         );
         return plant;
+    }
+}
+
+--- FILE: .\src\game\service\plant\PlantFoodService.java ---
+package game.service.plant;
+import game.entity.plant.Plant;
+import game.entity.plant.PlantFoodInventory;
+import game.world.GameWorld;
+public class PlantFoodService
+{
+    private GameWorld gameWorld;
+    private PlantFoodInventory inventory;
+    public PlantFoodInventory getInventory()
+    {
+        return inventory;
+    }
+    public void collectPlantFood()
+    {
+    }
+    public boolean activatePlantFood(Plant plant)
+    {
+        return false;
+    }
+    public boolean canUsePlantFood(Plant plant)
+    {
+        return false;
+    }
+    public void consumePlantFood()
+    {
+    }
+}
+
+--- FILE: .\src\game\service\plant\PlantPlacementService.java ---
+package game.service.plant;
+import app.enums.plant.PlantType;
+import common.model.Position;
+import game.world.GameWorld;
+public class PlantPlacementService {
+    public boolean canPlant(PlantType type, Position position, GameWorld world)
+    {
+        return true;
+    }
+}
+
+--- FILE: .\src\game\service\plant\SeedPacketService.java ---
+package game.service.plant;
+import app.enums.plant.PlantType;
+import game.entity.plant.seedpacket.SeedBank;
+import game.entity.plant.seedpacket.SeedPacket;
+public class SeedPacketService
+{
+    private SeedBank seedBank;
+    public SeedBank getSeedBank()
+    {
+        return seedBank;
+    }
+    public SeedPacket findPacket(PlantType plantType)
+    {
+        return null;
+    }
+    public boolean canPlant(
+            PlantType plantType,
+            long currentTick)
+    {
+        return false;
+    }
+    public void registerPlanting(
+            PlantType plantType,
+            long currentTick)
+    {
     }
 }
 
