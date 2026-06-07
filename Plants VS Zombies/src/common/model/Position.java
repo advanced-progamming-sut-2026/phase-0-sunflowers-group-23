@@ -4,34 +4,39 @@ package common.model;
 public class Position
 {
     // -> Properties
-    private int x; // Column
-    private int y; // Row
+    private float x; // Column
+    private float y; // Row
+
+    public Position(float x, float y) {
+        this.x = x;
+        this.y = y;
+    }
 
     // -> Methods
 
     // Returns x coordinate.
-    public int getX()
+    public float getX()
     {
         // TODO: implement
         return x;
     }
 
     // Returns y coordinate.
-    public int getY()
+    public float getY()
     {
         // TODO: implement
         return y;
     }
 
     // Changes x coordinate.
-    public void setX(int x)
+    public void setX(float x)
     {
         // TODO: implement
         this.x = x;
     }
 
     // Changes y coordinate.
-    public void setY(int y)
+    public void setY(float y)
     {
         // TODO: implement
         this.y = y;
