@@ -4,7 +4,7 @@ public class User {
     private String username;
     private String nickname;
     private int gamesPlayed;
-    private int userCoins;
-    private int userDiamonds;
+    private int coins;
+    private int gems;
     private int maxMeowPoint;
 }
