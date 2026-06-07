@@ -1,4 +1,4 @@
-package game.world.plyerGround;
+package game.world.playerGround;
 
 import common.model.Position;
 
