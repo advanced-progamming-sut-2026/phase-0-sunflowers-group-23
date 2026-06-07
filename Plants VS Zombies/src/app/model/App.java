@@ -1,8 +1,10 @@
 package app.model;
 
+import app.enums.Menu;
+
+import java.util.Scanner;
+
 public class App {
-    /*
-    just an example class so package doesn't be empty
-    maybe gets deleted later
-     */
+    private static Menu currentMenu;
+
 }

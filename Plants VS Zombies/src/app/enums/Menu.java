@@ -8,7 +8,10 @@ public enum Menu {
     SignupMenu(new SignupMenu()),
     MainMenu(new MainMenu()),
     GameMenu(new GameMenu()),
-    EnterMenu(new EnterMenu())
+    EnterMenu(new EnterMenu()),
+    SettingMenu(new SettingMenu()),
+    ProfileMenu(new ProfileMenu()),
+    NewsMenu(new NewsMenu()),
     ;
     private final AppMenu menu;
 
