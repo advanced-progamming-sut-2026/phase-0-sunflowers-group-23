@@ -1,9 +1,8 @@
 package game.world;
 
 import game.entity.sun.Sun;
-import game.world.plyerGround.Grid;
+import game.world.playerGround.Grid;
 
-import java.util.ArrayList;
 import java.util.List;
 
 // >>> Represents current state of the game world.

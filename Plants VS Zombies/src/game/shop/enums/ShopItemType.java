@@ -1,4 +1,4 @@
-package game.shop;
+package game.shop.enums;
 
 public enum ShopItemType {
     POT,

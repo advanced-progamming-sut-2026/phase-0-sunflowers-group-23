@@ -1,4 +1,4 @@
-package game.world.plyerGround;
+package game.world.playerGround;
 
 // >>> Represents a blocked cell.
 public class BlockedCellType implements CellType
