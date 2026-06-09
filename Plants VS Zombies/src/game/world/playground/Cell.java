@@ -1,4 +1,4 @@
-package game.world.playerGround;
+package game.world.playground;
 
 import common.model.Position;
 

@@ -1,7 +1,8 @@
 package game.world;
 
 import game.entity.sun.Sun;
-import game.world.playerGround.Grid;
+import game.world.playground.Grid;
+import game.world.seasons.Season;
 
 import java.util.List;
 
@@ -10,6 +11,7 @@ public class GameWorld
 {
     // -> Properties
 
+    private Season currentSeason;
     private int sunAmount; // Player suns
     private List<Sun> suns; // Existing suns
     private Grid grid; // Current game grid
