@@ -1,7 +1,7 @@
 package game.service.Zombie;
 
-import game.entity.zombie.ArmorTemplate;
-import game.entity.zombie.ZombieDefinition;
+import game.entity.zombie.data.properties.armor.ArmorProperty;
+import game.entity.zombie.data.properties.OrdinaryZombieProperty;
 
 import java.io.IOException;
 import java.util.List;
@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class ZombieJsonParserService {
 
-    public Map<String, ZombieDefinition> parseAll(String jsonFilePath) throws IOException {return null;}
+    public Map<String, OrdinaryZombieProperty> parseAll(String jsonFilePath) throws IOException {return null;}
     /*
         >>> JSON Zombie parser :
         this class will read the whole JSON file,
@@ -21,10 +21,10 @@ public class ZombieJsonParserService {
      */
 
     // >>> helper functions for parsing :
-    private List<ArmorTemplate> parseArmorEntries(JsonArray armorEntries){return null;}
-    private ZombieDefinition parseZombieEntry(
+    private List<ArmorProperty> parseArmorEntries(JsonArray armorEntries){return null;}
+    private OrdinaryZombieProperty parseZombieEntry(
             JsonObject entry,
-            Map<String, ArmorTemplate> armors){
+            Map<String, ArmorProperty> armors){
         return null;
     }
 }

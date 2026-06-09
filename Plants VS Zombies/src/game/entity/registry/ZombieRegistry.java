@@ -1,7 +1,5 @@
 package game.entity.registry;
 
-import game.entity.zombie.data.ZombieDefinition;
-
 import java.util.HashMap;
 import java.util.Map;
 

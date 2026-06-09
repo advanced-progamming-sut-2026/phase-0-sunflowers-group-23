@@ -1,4 +1,0 @@
-package game.entity.zombie.properties;
-
-public class BeachProperties {
-}

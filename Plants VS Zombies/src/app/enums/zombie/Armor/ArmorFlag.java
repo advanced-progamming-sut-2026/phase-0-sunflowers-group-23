@@ -1,10 +1,12 @@
-package app.enums.zombie;
+package app.enums.zombie.Armor;
 
 public enum ArmorFlag {
     METALLIC,
     DAMAGEABLE,
     HELM,
-    SHIELD
+    SHIELD,
+    DROPPABLE,
+    PASS_DAMAGE,
 }
 /*
     >>> each armor has some flags on it  For example :
