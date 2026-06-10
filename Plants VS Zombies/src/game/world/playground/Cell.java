@@ -1,6 +1,8 @@
 package game.world.playground;
 
 import common.model.Position;
+import game.entity.obstacle.Obstacle;
+import game.entity.plant.Plant;
 
 // >>> Represents a single tile inside the game map.
 public class Cell
@@ -10,6 +12,8 @@ public class Cell
     private Position position; // Cell position
 
     private CellType type; // Cell type
+    private Obstacle obstacle;
+    private Plant currentPlant;
 
 
     // -> Methods
