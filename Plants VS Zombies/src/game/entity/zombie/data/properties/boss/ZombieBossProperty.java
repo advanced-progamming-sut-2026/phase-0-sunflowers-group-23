@@ -4,8 +4,9 @@ import common.model.MaxMin;
 import common.model.Rect;
 import common.model.Vector;
 import common.model.ShadowOffset;
+import game.entity.zombie.data.properties.Property;
 
-public abstract class ZombieBossProperty {
+public abstract class ZombieBossProperty implements Property {
     private boolean canBeFlicked;
     private boolean canBePlantTossedStrong;
     private boolean canBePlantTossedWeak;

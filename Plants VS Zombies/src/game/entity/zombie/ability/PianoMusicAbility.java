@@ -1,4 +1,4 @@
 package game.entity.zombie.ability;
 
-public class TorchAbility {
+public class PianoMusicAbility {
 }

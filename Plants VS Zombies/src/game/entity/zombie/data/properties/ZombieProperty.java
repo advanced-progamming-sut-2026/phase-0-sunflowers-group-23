@@ -8,7 +8,7 @@ import game.entity.zombie.data.StatsData;
 
 import java.util.List;
 
-public abstract class ZombieProperty {
+public abstract class ZombieProperty implements Property{
     private String primaryName;
     private List<String> aliases;
     private int eatDps;

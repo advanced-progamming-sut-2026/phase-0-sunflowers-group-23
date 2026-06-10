@@ -1,4 +1,4 @@
-package game.engine;
+package game.engine.system;
 
 public class MovementSystem {
 }

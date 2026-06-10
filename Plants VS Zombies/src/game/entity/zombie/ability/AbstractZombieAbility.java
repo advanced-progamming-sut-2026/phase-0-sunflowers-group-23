@@ -1,4 +1,4 @@
 package game.entity.zombie.ability;
 
-public abstract class AbstractZombieAbility {
+public abstract class AbstractZombieAbility implements ZombieAbility{
 }

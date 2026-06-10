@@ -9,4 +9,6 @@ public interface ZombieAbility {
             Zombie zombie,
             GameWorld gameWorld,
             long currentTick);
+
+    void applyAbility(GameWorld world);
 }
