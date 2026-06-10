@@ -1,8 +1,7 @@
 package game.entity.zombie.data.properties;
 
 import app.enums.zombie.ImpType;
-import common.model.offset.AlmanacOffset;
-import common.model.offset.HypnoShroomOffset;
+import common.model.Offset;
 import game.entity.zombie.data.HealthThresholdToImpData;
 
 import java.util.List;
@@ -12,9 +11,9 @@ public class GargantuarProperty extends ZombieProperty{
     private boolean canBeFlickedOff;
     private boolean explodesWhenMowed;
     private boolean flickIsLaneRestricted;
-    private AlmanacOffset almanacOffset;
+    private Offset almanacOffset;
     private int almanacScale;
-    private HypnoShroomOffset hypnoShroomOffset;
+    private Offset hypnoShroomOffset;
     private int impApex;
     private float impFlightTime;
     private int impTargetColumn;

@@ -1,5 +1,7 @@
 package app.view;
 
+import app.enums.Menu;
+
 import java.util.Scanner;
 
 public class AppLoop {

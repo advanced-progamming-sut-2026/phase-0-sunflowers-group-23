@@ -1,4 +1,4 @@
 package app.controller;
 
-public class ProfileMenuController {
+public class ProfileMenuController implements Controller{
 }

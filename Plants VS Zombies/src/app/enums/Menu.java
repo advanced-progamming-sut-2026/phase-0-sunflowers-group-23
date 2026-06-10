@@ -12,6 +12,7 @@ public enum Menu {
     SettingMenu(new SettingMenu()),
     ProfileMenu(new ProfileMenu()),
     NewsMenu(new NewsMenu()),
+    TravelLogMenu(new TravelLogMenu())
     ;
     private final AppMenu menu;
 

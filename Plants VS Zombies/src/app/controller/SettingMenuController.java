@@ -1,4 +1,4 @@
 package app.controller;
 
-public class SettingMenuController {
+public class SettingMenuController implements Controller{
 }

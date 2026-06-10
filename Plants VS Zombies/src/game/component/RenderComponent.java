@@ -1,6 +1,6 @@
 package game.component;
 
-import common.model.offset.ShadowOffset;
+import common.model.ShadowOffset;
 
 public class RenderComponent {
     private ShadowOffset shadowOffset;

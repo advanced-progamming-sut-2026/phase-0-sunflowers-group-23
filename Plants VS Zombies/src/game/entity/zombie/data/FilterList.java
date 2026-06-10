@@ -7,7 +7,7 @@ import java.util.List;
 public class FilterList {
     private List<String> list;
     private FilterListType listType;    // >>> "include list" or "exclude list"
-
+    private String blockedPlantingReason; // >>> for arcade machine
 
 
     public List<String> getList() { return list; }

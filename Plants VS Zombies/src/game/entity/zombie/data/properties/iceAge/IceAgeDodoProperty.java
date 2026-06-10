@@ -1,8 +1,9 @@
-package game.entity.zombie.data.properties;
+package game.entity.zombie.data.properties.iceAge;
 
 import game.entity.zombie.data.FilterList;
+import game.entity.zombie.data.properties.ZombieProperty;
 
-public class IceAgeDodoProperty extends ZombieProperty{
+public class IceAgeDodoProperty extends ZombieProperty {
     private float randomChanceForJumpPerGridWalked;
     private int armDropFraction;
     private boolean chillInsteadOfFreeze;

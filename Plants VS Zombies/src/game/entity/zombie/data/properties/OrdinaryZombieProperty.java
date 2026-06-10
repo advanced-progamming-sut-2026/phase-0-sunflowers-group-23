@@ -1,12 +1,11 @@
 package game.entity.zombie.data.properties;
 
-import app.enums.zombie.ZombieSize;
-import common.model.offset.HypnoShroomOffset;
-import common.model.offset.ShadowOffset;
-import game.entity.zombie.data.StatsData;
+import common.model.Offset;
 
 public class OrdinaryZombieProperty extends ZombieProperty{
-    private HypnoShroomOffset hypnoShroomOffset;
+    private Offset hypnoShroomOffset;
+    private int fireDamageMultiplier;
+
 }
 
 

@@ -1,6 +1,6 @@
-package common.model.offset;
+package common.model;
 
-public class ShadowOffset extends Offset{
+public class ShadowOffset extends Offset {
     public double z;
 
     public ShadowOffset(double x, double y, double z) {
