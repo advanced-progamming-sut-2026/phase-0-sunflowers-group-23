@@ -2,6 +2,7 @@ package app.model.user;
 
 import app.model.Collection;
 import app.model.News;
+import game.service.quest.QuestManager;
 import game.world.seasons.Season;
 
 import java.util.List;
@@ -16,6 +17,7 @@ public class User {
     private int maxMeowPoint;
     private List<News> newsList;
     private Collection collection;
+    private QuestManager questManager;
 
     private Map<Season, Integer> seasonProgress;            // Season -> highest level completed
     private List<String> unlockedSeasons;                   // Seasons unlocked by user
@@ -88,5 +90,13 @@ public class User {
 
     public GameProgress getCurrentProgress() {
         return currentProgress;
+    }
+
+    public QuestManager getQuestManager() {
+        return questManager;
+    }
+
+    public void setQuestManager(QuestManager questManager) {
+        this.questManager = questManager;
     }
 }
