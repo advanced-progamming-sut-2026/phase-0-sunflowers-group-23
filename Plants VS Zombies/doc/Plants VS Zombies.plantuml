@@ -1,0 +1,2045 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class AbstractPlantAbility {
+  + AbstractPlantAbility(): 
+  + update(Plant, GameWorld, long): void
+}
+class AbstractZombieAbility {
+  + AbstractZombieAbility(): 
+}
+class AllStarProperty {
+  + AllStarProperty(): 
+}
+class AncientEgyptSeason {
+  + AncientEgyptSeason(): 
+  + setupMap(Grid): void
+  + updateWeatherConditions(Grid): void
+}
+class App {
+  + App(): 
+  - currentUser: User
+  - currentProgress: GameProgress
+  + getPlantByName(String): Plant
+  + loadUserProgress(String): void
+  + getZombieByName(String): Zombie
+  + saveCurrentProgress(): void
+   currentProgress: GameProgress
+   currentUser: User
+}
+class AppLoop {
+  + AppLoop(): 
+  - isRunning: boolean
+  + run(): void
+   isRunning: boolean
+}
+interface AppMenu << interface >> {
+  + checkCommand(Scanner): void
+}
+class AppService {
+  + AppService(): 
+}
+class AppValidator {
+  + AppValidator(): 
+}
+class ArcadeCabinet {
+  + ArcadeCabinet(): 
+}
+class ArcadeCabinetProperty {
+  + ArcadeCabinetProperty(): 
+}
+class ArcadeProperty {
+  + ArcadeProperty(): 
+}
+class ArmingAbility {
+  + ArmingAbility(): 
+  - armed: boolean
+  + arm(): void
+   armed: boolean
+}
+enum ArmorFlag << enumeration >> {
+  + ArmorFlag(): 
+  + valueOf(String): ArmorFlag
+  + values(): ArmorFlag[]
+}
+enum ArmorLayers << enumeration >> {
+  + ArmorLayers(): 
+  + values(): ArmorLayers[]
+  + valueOf(String): ArmorLayers
+}
+class ArmorProperty {
+  + ArmorProperty(): 
+}
+class ArmorRegistry {
+  + ArmorRegistry(): 
+}
+enum ArmorType << enumeration >> {
+  + ArmorType(): 
+  + values(): ArmorType[]
+  + valueOf(String): ArmorType
+}
+class ArmoredTakingDamage {
+  + ArmoredTakingDamage(): 
+  + takeDamage(GameWorld, double): void
+}
+class AttackAbility {
+  + AttackAbility(): 
+  - targetingStrategy: TargetingStrategy
+  - attackStrategy: AttackStrategy
+  + update(Plant, GameWorld, long): void
+   attackStrategy: AttackStrategy
+   targetingStrategy: TargetingStrategy
+}
+class AttackComponent {
+  + AttackComponent(): 
+}
+interface AttackStrategy << interface >> {
+  + attack(Plant, List<Zombie>, GameWorld, long): void
+}
+interface AttackStrategy << interface >> {
+  + executeAttack(GameWorld): void
+}
+class AuraAbility {
+  + AuraAbility(): 
+  + applyAura(): void
+}
+class Barrel {
+  + Barrel(): 
+}
+class BarrelProperty {
+  + BarrelProperty(): 
+}
+class Basic {
+  + Basic(): 
+}
+class BeghouledRules {
+  + BeghouledRules(): 
+  ~ manageApplyingRule(GameWorld): void
+}
+class BigWaveBeachSeason {
+  + BigWaveBeachSeason(): 
+  + setupMap(Grid): void
+  + updateWeatherConditions(Grid): void
+}
+class BlockHead {
+  + BlockHead(): 
+}
+class BlockedCellType {
+  + BlockedCellType(): 
+   plantable: boolean
+}
+interface BowlingMovementStrategy << interface >> {
+  + doBowlingMovement(Plant, GameWorld): void
+}
+class BowlingProjectile {
+  + BowlingProjectile(int, Position, double): 
+  - currentAngle: double
+  - bounceCount: int
+  + onHit(): void
+  + move(long): void
+   currentAngle: double
+   bounceCount: int
+}
+class Brain {
+  + Brain(): 
+}
+class BucketHead {
+  + BucketHead(): 
+}
+class BurnEffect {
+  + BurnEffect(): 
+  - damagePerTick: int
+  + apply(Plant): void
+   damagePerTick: int
+}
+class CamelSegmentAbility {
+  + CamelSegmentAbility(): 
+  + update(Zombie, GameWorld, long): void
+  + applyAbility(GameWorld): void
+}
+class Cell {
+  + Cell(): 
+  - type: CellType
+  - position: Position
+   plantable: boolean
+   position: Position
+   type: CellType
+}
+class Cell {
+  + Cell(): 
+  - type: CellType
+  - position: Position
+   plantable: boolean
+   position: Position
+   type: CellType
+}
+interface CellType << interface >> {
+   plantable: boolean
+}
+enum CellType << enumeration >> {
+  + CellType(): 
+  + values(): CellType[]
+  + valueOf(String): CellType
+}
+class ChargeAbility {
+  + ChargeAbility(): 
+  - charged: boolean
+  + stopCharge(): void
+  + startCharge(): void
+   charged: boolean
+}
+class ChargeMovement {
+  + ChargeMovement(): 
+  + move(GameWorld): void
+}
+class CharmEffect {
+  + CharmEffect(): 
+  + apply(Plant): void
+}
+class Collection {
+  + Collection(): 
+  + purchasePlant(String): void
+}
+class CollectionMenu {
+  + CollectionMenu(): 
+  - handleShowPlants(String): void
+  - handleShowZombieInfo(String): void
+  - handleShowZombies(String): void
+  - handleUpgradePlant(String): void
+  - handleShowPlantInfo(String): void
+  + checkCommand(Scanner): void
+  - handleBuyingPlant(String): void
+}
+enum CollectionMenuCommands << enumeration >> {
+  - CollectionMenuCommands(String): 
+  - pattern: String
+  + values(): CollectionMenuCommands[]
+  + valueOf(String): CollectionMenuCommands
+   pattern: String
+}
+class CollectionMenuController {
+  + CollectionMenuController(): 
+  + manageUpgradingPlant(String): Result?
+  + managePurchasePlant(String): Result?
+  + manageShowingPlants(String): Result?
+  + manageShowingCharacteristic(String, String): Result?
+  + manageShowingZombies(String): Result?
+}
+class CollisionComponent {
+  + CollisionComponent(): 
+}
+class CollisionSystem {
+  + CollisionSystem(): 
+}
+class CollisionSystem {
+  + CollisionSystem(): 
+}
+interface Commands << interface >> {
+  + getGroup(String, String): String
+  + getMatcher(String): Matcher
+  + matches(String): boolean
+   pattern: String
+}
+class Commands {
+  + Commands(): 
+}
+class Common {
+  + Common(): 
+}
+class ConeHead {
+  + ConeHead(): 
+}
+interface Controller << interface >> {
+  + handleChangeMenu(String): void
+  + handleShowMenu(String): void
+  + handleExitMenu(String): void
+}
+class ConveyorBeltRules {
+  + ConveyorBeltRules(): 
+  + updateConveyorTimer(): void
+  + removePlantSelectionMenu(): void
+  + initializeConveyorBelt(): void
+  ~ manageApplyingRule(GameWorld): void
+  + isConveyorPlantAvailable(PlantType): boolean
+  + spawnPlantFromConveyor(): void
+   randomPlantFromConveyor: PlantType
+}
+enum CurrencyType << enumeration >> {
+  + CurrencyType(): 
+  + valueOf(String): CurrencyType
+  + values(): CurrencyType[]
+}
+class DailyShopItem {
+  + DailyShopItem(): 
+}
+class DailyZombieSpawnPattern {
+  + DailyZombieSpawnPattern(LocalDate): 
+  - spawnTicks: List<Long>
+  - spawnColumns: List<Integer>
+  - zombieTypes: List<String>
+  - spawnRows: List<Integer>
+  - date: LocalDate
+   date: LocalDate
+   zombieTypes: List<String>
+   spawnColumns: List<Integer>
+   spawnRows: List<Integer>
+   spawnTicks: List<Long>
+}
+class DailyZombieSpawnService {
+  + DailyZombieSpawnService(): 
+  + generatePatternForDate(LocalDate): void
+  + getPatternForDate(LocalDate): DailyZombieSpawnPattern
+}
+class DamagePhases {
+  + DamagePhases(): 
+}
+class DarkAgesSeason {
+  + DarkAgesSeason(): 
+  + setupMap(Grid): void
+  + updateWeatherConditions(Grid): void
+}
+class DarkWizardZapAction {
+  + DarkWizardZapAction(): 
+  + execute(Zombie): void
+}
+class DeadLineRules {
+  + DeadLineRules(): 
+  + showDeadLineWarning(): void
+  + checkZombieCrossingDeadLine(Zombie): void
+  + applyDeadLineEffect(): void
+  ~ manageApplyingRule(GameWorld): void
+  + hasZombieCrossedDeadLine(Zombie): boolean
+  + drawDeadLine(): void
+   deadLinePosition: Position
+}
+class DodoRiderZombie {
+  + DodoRiderZombie(): 
+}
+class DynamiteThrowAbility {
+  + DynamiteThrowAbility(): 
+  + applyAbility(GameWorld): void
+  + update(Zombie, GameWorld, long): void
+}
+class EatAttack {
+  + EatAttack(): 
+  + executeAttack(GameWorld): void
+}
+class Effect {
+  + Effect(): 
+  + apply(Plant): void
+}
+class EffectSimulationSystem {
+  + EffectSimulationSystem(): 
+  + update(): void
+}
+enum EffectType << enumeration >> {
+  + EffectType(): 
+  + values(): EffectType[]
+  + valueOf(String): EffectType
+}
+class EgyptBossProperty {
+  + EgyptBossProperty(): 
+}
+class EightiesArcadePushAction {
+  + EightiesArcadePushAction(): 
+  + execute(Zombie): void
+}
+class ElementalTakingDamage {
+  + ElementalTakingDamage(): 
+  + takeDamage(GameWorld, double): void
+}
+class EnterMenu {
+  + EnterMenu(): 
+  + checkCommand(Scanner): void
+  - handleForgotPassword(String): void
+  - handleLogin(String): void
+}
+enum EnterMenuCommands << enumeration >> {
+  - EnterMenuCommands(String): 
+  - pattern: String
+  + values(): EnterMenuCommands[]
+  + valueOf(String): EnterMenuCommands
+   pattern: String
+}
+class EnterMenuController {
+  + EnterMenuController(): 
+  + manageLogin(String, String, String): Result?
+  + manageForgotPassword(String, String): Result?
+}
+class Entity {
+  + Entity(): 
+}
+class Exception {
+  + Exception(): 
+}
+class ExplodeAbility {
+  + ExplodeAbility(): 
+  - strategy: ExplosionStrategy
+  + explode(): void
+   strategy: ExplosionStrategy
+}
+class ExplorerProperty {
+  + ExplorerProperty(): 
+}
+class ExplorerZombie {
+  + ExplorerZombie(): 
+}
+interface ExplosionStrategy << interface >> {
+  + explode(Plant, GameWorld): void
+}
+class FilterList {
+  + FilterList(): 
+  - listType: FilterListType
+  - list: List<String>
+  + contains(String): boolean
+   listType: FilterListType
+   list: List<String>
+}
+enum FilterListType << enumeration >> {
+  + FilterListType(): 
+  + values(): FilterListType[]
+  + valueOf(String): FilterListType
+}
+class FireProjectile {
+  + FireProjectile(int, Position, double): 
+  - meltsIce: boolean
+  + move(long): void
+  + onHit(): void
+   meltsIce: boolean
+}
+class Fisherman {
+  + Fisherman(): 
+}
+class FishermanAbility {
+  + FishermanAbility(): 
+  + applyAbility(GameWorld): void
+  + update(Zombie, GameWorld, long): void
+}
+class FishermanProperty {
+  + FishermanProperty(): 
+}
+class FlyingMovement {
+  + FlyingMovement(): 
+  + move(GameWorld): void
+}
+class FreezeEffect {
+  + FreezeEffect(): 
+  + apply(Plant): void
+}
+class FrostBiteCavesSeason {
+  + FrostBiteCavesSeason(): 
+  + setupMap(Grid): void
+  + updateWeatherConditions(Grid): void
+}
+class GameClock {
+  + GameClock(): 
+  - currentTick: long
+  + advance(long): void
+   currentTick: long
+   currentSeconds: double
+}
+class GameLoop {
+  + GameLoop(): 
+}
+class GameMenu {
+  + GameMenu(): 
+  - handleEnteringChapter(String): void
+  - handleCheatCode(String): void
+  + checkCommand(Scanner): void
+}
+enum GameMenuCommands << enumeration >> {
+  - GameMenuCommands(String): 
+  - pattern: String
+  + values(): GameMenuCommands[]
+  + valueOf(String): GameMenuCommands
+   pattern: String
+}
+class GameMenuController {
+  + GameMenuController(): 
+  + manageEnteringChapter(String): Result?
+  + manageCheatCode(String, String): Result?
+}
+class GameProgress {
+  + GameProgress(): 
+  - currentWave: int
+  - plantCooldowns: Map<String, Integer>
+  - saveTimestamp: long
+  - savePointId: String
+  - gameState: Map<String, Object>
+  - selectedPlants: List<String>
+  - currentSeason: Season
+  - sunAmount: int
+  - currentLevel: int
+   plantCooldowns: Map<String, Integer>
+   selectedPlants: List<String>
+   currentWave: int
+   savePointId: String
+   currentLevel: int
+   currentSeason: Season
+   saveTimestamp: long
+   sunAmount: int
+   gameState: Map<String, Object>
+}
+class GameSimulationEngine {
+  + GameSimulationEngine(): 
+  - gameWorld: GameWorld
+  - gameClock: GameClock
+  + advanceTime(long): void
+   gameWorld: GameWorld
+   gameClock: GameClock
+}
+enum GameState << enumeration >> {
+  + GameState(): 
+  + values(): GameState[]
+  + valueOf(String): GameState
+}
+class GameStateSimulationSystem {
+  + GameStateSimulationSystem(): 
+  + update(): void
+}
+class GameWorld {
+  + GameWorld(): 
+  - sunAmount: int
+  - suns: List<Sun>
+  - gameState: GameState
+  - grid: Grid
+  - worldRule: WorldRule
+  + removeSun(Sun): void
+  + removeSunAmount(int): void
+  + addSunAmount(int): void
+  + addSun(Sun): void
+   suns: List<Sun>
+   gameState: GameState
+   grid: Grid
+   sunAmount: int
+   worldRule: WorldRule
+}
+class GargantuarProperty {
+  + GargantuarProperty(): 
+}
+enum GlobalCommand << enumeration >> {
+  - GlobalCommand(String): 
+  - pattern: String
+  + values(): GlobalCommand[]
+  + valueOf(String): GlobalCommand
+   pattern: String
+}
+class GraveSpawnAbility {
+  + GraveSpawnAbility(): 
+  + applyAbility(GameWorld): void
+  + update(Zombie, GameWorld, long): void
+}
+class Greenhouse {
+  + Greenhouse(): 
+  - pots: List<GreenhousePot>
+  + getPot(int, int): GreenhousePot
+   potCount: int
+   pots: List<GreenhousePot>
+}
+class GreenhousePlant {
+  + GreenhousePlant(): 
+  - lastHarvestTime: LocalDateTime
+  - plantType: PlantType
+  - plantedAt: LocalDateTime
+  - greenhouseType: GreenhousePlantType
+  - readyAt: LocalDateTime
+  - productionValue: int
+  + completeGrowth(): void
+   readyAt: LocalDateTime
+   greenhouseType: GreenhousePlantType
+   lastHarvestTime: LocalDateTime
+   remainingHours: long
+   productionValue: int
+   plantType: PlantType
+   ready: boolean
+   plantedAt: LocalDateTime
+}
+enum GreenhousePlantType << enumeration >> {
+  + GreenhousePlantType(): 
+  + values(): GreenhousePlantType[]
+  + valueOf(String): GreenhousePlantType
+}
+class GreenhousePot {
+  + GreenhousePot(): 
+  - plant: GreenhousePlant
+  - position: Position
+  - unlocked: boolean
+  + unlock(): void
+   position: Position
+   unlocked: boolean
+   empty: boolean
+   plant: GreenhousePlant
+}
+class GreenhouseService {
+  + GreenhouseService(): 
+  + grow(int, int): boolean
+  + unlockPot(int, int): boolean
+  + plant(int, int): boolean
+  + collect(int, int): boolean
+  + canPlant(int, int): boolean
+  + canCollect(int, int): boolean
+  + showGreenhouse(): void
+  + calculateGrowCost(GreenhousePlant): int
+}
+class Grid {
+  + Grid(): 
+  - cells: List<Cell>
+  - rowCount: int
+  - columnCount: int
+  + getCell(int, int): Cell
+   cells: List<Cell>
+   rowCount: int
+   columnCount: int
+}
+class Grid {
+  + Grid(): 
+  - rowCount: int
+  - columnCount: int
+  - cells: List<Cell>
+  + getCell(int, int): Cell
+   cells: List<Cell>
+   rowCount: int
+   columnCount: int
+}
+class HashUtil {
+  + HashUtil(): 
+}
+class HealthComponent {
+  + HealthComponent(): 
+}
+class HealthThresholdToImpData {
+  + HealthThresholdToImpData(): 
+}
+class HunterProperty {
+  + HunterProperty(): 
+}
+class HunterZombie {
+  + HunterZombie(): 
+}
+class IceAgeDodoProperty {
+  + IceAgeDodoProperty(): 
+}
+class IceAgeProjectileAction {
+  + IceAgeProjectileAction(): 
+  + execute(Zombie): void
+}
+class IceBlock {
+  + IceBlock(): 
+}
+class IceProjectile {
+  + IceProjectile(int, Position, double): 
+  - slowMultiplier: double
+  + onHit(): void
+  + move(long): void
+   slowMultiplier: double
+}
+class ImpDragon {
+  + ImpDragon(): 
+}
+class ImpThrowAbility {
+  + ImpThrowAbility(): 
+  + applyAbility(GameWorld): void
+  + update(Zombie, GameWorld, long): void
+}
+enum ImpType << enumeration >> {
+  + ImpType(): 
+  + values(): ImpType[]
+  + valueOf(String): ImpType
+}
+class InitialPause {
+  + InitialPause(int, int): 
+}
+class InstantKillAttack {
+  + InstantKillAttack(): 
+  + executeAttack(GameWorld): void
+}
+class InvulnerableTakingDamage {
+  + InvulnerableTakingDamage(): 
+  + takeDamage(GameWorld, double): void
+}
+class IzombieRules {
+  + IzombieRules(): 
+  ~ manageApplyingRule(GameWorld): void
+}
+class JesterTakingDamage {
+  + JesterTakingDamage(): 
+  + takeDamage(GameWorld, double): void
+}
+class Juggler {
+  + Juggler(): 
+}
+class JugglerProperty {
+  + JugglerProperty(): 
+}
+class King {
+  + King(): 
+}
+class KingAuraAbility {
+  + KingAuraAbility(): 
+  + update(Zombie, GameWorld, long): void
+  + applyAbility(GameWorld): void
+}
+class KingProperty {
+  + KingProperty(): 
+}
+class Knight {
+  + Knight(): 
+}
+enum KnightTargets << enumeration >> {
+  + KnightTargets(): 
+  + values(): KnightTargets[]
+  + valueOf(String): KnightTargets
+}
+class LaserAttack {
+  + LaserAttack(): 
+  + executeAttack(GameWorld): void
+}
+class LaunchAcceleration {
+  + LaunchAcceleration(double, double, double): 
+}
+class LawnMower {
+  + LawnMower(): 
+  - used: boolean
+  - row: int
+  + trigger(): void
+  + destroyZombiesInRow(): void
+   row: int
+   used: boolean
+}
+enum LevelType << enumeration >> {
+  + LevelType(): 
+  + values(): LevelType[]
+  + valueOf(String): LevelType
+}
+class LobbedProjectile {
+  + LobbedProjectile(int, Position, double): 
+  - arcHeight: double
+  + move(long): void
+  + onHit(): void
+   arcHeight: double
+}
+class LockedPlantsRules {
+  + LockedPlantsRules(): 
+  + applyFamilyLockRule(): void
+  ~ manageApplyingRule(GameWorld): void
+  + lockPlantFamilies(): void
+  + unlockPlant(PlantType): void
+  + isPlantLocked(PlantType): boolean
+  + lockSpecificPlants(): void
+   availablePlants: List<PlantType>
+}
+class LostCityProperty {
+  + LostCityProperty(): 
+}
+class LovePlantsRules {
+  + LovePlantsRules(): 
+  + setPlantLossLimit(): void
+  + checkPlantLossCount(): void
+  + registerPlantDeath(Plant): void
+  ~ manageApplyingRule(GameWorld): void
+  + trackPlantLosses(): void
+  + showPlantLossWarning(): void
+   remainingAllowedLosses: int
+   gameOverFromPlantLoss: boolean
+}
+class Main {
+  + Main(): 
+  ~ main(): void
+}
+class MainMenu {
+  + MainMenu(): 
+  + checkCommand(Scanner): void
+  - handleLogout(String): void
+}
+enum MainMenuCommands << enumeration >> {
+  - MainMenuCommands(String): 
+  - pattern: String
+  + values(): MainMenuCommands[]
+  + valueOf(String): MainMenuCommands
+   pattern: String
+}
+class MainMenuController {
+  + MainMenuController(): 
+}
+class MaxMin {
+  + MaxMin(int, int): 
+}
+enum Menu << enumeration >> {
+  - Menu(AppMenu): 
+  + checkCommand(Scanner): void
+  + values(): Menu[]
+  + valueOf(String): Menu
+}
+class MeowPointManager {
+  + MeowPointManager(): 
+  - totalMeowPoints: int
+  + addPoints(String, int): void
+  + reset(): void
+   totalMeowPoints: int
+}
+class MinigameRules {
+  + MinigameRules(): 
+  ~ manageApplyingRule(GameWorld): void
+}
+interface MovementStrategy << interface >> {
+  + move(GameWorld): void
+}
+class MovementSystem {
+  + MovementSystem(): 
+}
+class MovementSystem {
+  + MovementSystem(): 
+}
+class News {
+  + News(): 
+  - news: String
+  - haveRead: boolean
+   news: String
+   haveRead: boolean
+}
+class NewsMenu {
+  + NewsMenu(): 
+  + checkCommand(Scanner): void
+  - handleShowingNews(String): void
+}
+enum NewsMenuCommands << enumeration >> {
+  - NewsMenuCommands(String): 
+  - pattern: String
+  + values(): NewsMenuCommands[]
+  + valueOf(String): NewsMenuCommands
+   pattern: String
+}
+class NewsMenuController {
+  + NewsMenuController(): 
+  + manageShowAllNews(): Result?
+  + manageShowUnreadNews(): Result?
+}
+class NewspaperArmorProperty {
+  + NewspaperArmorProperty(): 
+}
+class NightOpsRules {
+  + NightOpsRules(): 
+  + adjustInitialSun(): void
+  + disableSkySun(): void
+  + restrictSunflowerPlants(): void
+  ~ manageApplyingRule(GameWorld): void
+  + setupNightEnvironment(): void
+  + enablePlantSunOnly(): void
+   skySunDisabled: boolean
+}
+class NormalCellType {
+  + NormalCellType(): 
+   plantable: boolean
+}
+class NormalProjectile {
+  + NormalProjectile(int, Position, double): 
+  + onHit(): void
+  + move(long): void
+}
+class Obstacle {
+  + Obstacle(): 
+}
+class Octopus {
+  + Octopus(): 
+}
+class OctopusProjectileAction {
+  + OctopusProjectileAction(): 
+  + execute(Zombie): void
+}
+class OctopusProperty {
+  + OctopusProperty(): 
+}
+class OctopusThrowAbility {
+  + OctopusThrowAbility(): 
+  + update(Zombie, GameWorld, long): void
+  + applyAbility(GameWorld): void
+}
+class Offset {
+  + Offset(double, double, double): 
+  + Offset(double, double): 
+}
+class OrdinaryZombieProperty {
+  + OrdinaryZombieProperty(): 
+}
+class PassiveAbility {
+  + PassiveAbility(): 
+}
+class PermanentEffect {
+  + PermanentEffect(): 
+}
+class Phase {
+  + Phase(): 
+}
+class PianoMusicAbility {
+  + PianoMusicAbility(): 
+}
+class Plant {
+  + Plant(): 
+  - level: PlantLevel
+  - position: Position
+  - abilities: List<PlantAbility>
+  - stats: PlantDefinition
+  - health: PlantHealth
+  - state: PlantState
+  + addAbility(PlantAbility): void
+  + takeDamage(int): void
+  + levelUp(): void
+  + removeAbility(PlantAbility): void
+  + heal(int): void
+   abilities: List<PlantAbility>
+   health: PlantHealth
+   type: PlantType
+   level: int
+   alive: boolean
+   stats: PlantDefinition
+   currentHealth: int
+   plantTick: long
+   attackDamage: int
+   state: PlantState
+   position: Position
+}
+interface PlantAbility << interface >> {
+  + update(Plant, GameWorld, long): void
+}
+class PlantBoostInventory {
+  + PlantBoostInventory(): 
+  + addBoost(PlantType): void
+  + consumeBoost(PlantType): boolean
+  + hasBoost(PlantType): boolean
+}
+enum PlantCategory << enumeration >> {
+  + PlantCategory(): 
+  + values(): PlantCategory[]
+  + valueOf(String): PlantCategory
+}
+class PlantCooldown {
+  + PlantCooldown(): 
+  + isAvailable(long): boolean
+  + clearCooldown(): void
+  + startCooldown(long): void
+}
+class PlantDefinition {
+  + PlantDefinition(): 
+  - category: PlantCategory
+  - tags: PlantTags
+  - abilities: List<PlantAbility>
+  - sunCost: int
+  - maxHealth: int
+  - attackDamage: int
+  - type: PlantType
+  - cooldown: int
+  + hasTag(PlantTag): boolean
+   abilities: List<PlantAbility>
+   cooldown: int
+   type: PlantType
+   sunCost: int
+   category: PlantCategory
+   tags: PlantTags
+   attackDamage: int
+   maxHealth: int
+}
+class PlantDefinitionBuilder {
+  + PlantDefinitionBuilder(): 
+  + tags(PlantTags): PlantDefinitionBuilder
+  + category(PlantCategory): PlantDefinitionBuilder
+  + type(PlantType): PlantDefinitionBuilder
+  + cooldown(int): PlantDefinitionBuilder
+  + build(): PlantDefinition
+  + sunCost(int): PlantDefinitionBuilder
+  + health(int): PlantDefinitionBuilder
+}
+class PlantDefinitionLoader {
+  - PlantDefinitionLoader(): 
+  + load(): void
+}
+class PlantFactory {
+  - PlantFactory(): 
+  + create(PlantDefinition): Plant
+}
+class PlantFoodAbility {
+  + PlantFoodAbility(): 
+  + deactivate(): void
+  + activate(): void
+   executing: boolean
+}
+class PlantFoodInventory {
+  + PlantFoodInventory(): 
+  - amount: int
+  - MAX_AMOUNT: int
+  + clear(): void
+  + hasPlantFood(): boolean
+  + addPlantFood(): void
+  + consumePlantFood(): boolean
+   MAX_AMOUNT: int
+   amount: int
+   full: boolean
+}
+class PlantFoodService {
+  + PlantFoodService(): 
+  - inventory: PlantFoodInventory
+  + activatePlantFood(Plant): boolean
+  + canUsePlantFood(Plant): boolean
+  + consumePlantFood(): void
+  + collectPlantFood(): void
+   inventory: PlantFoodInventory
+}
+class PlantFoodState {
+  + PlantFoodState(): 
+  - active: boolean
+  - durationTicks: long
+  - startTick: long
+  + deactivate(): void
+  + activate(long): void
+   active: boolean
+   durationTicks: long
+   startTick: long
+}
+interface PlantFoodStrategy << interface >> {
+  + activate(Plant, GameWorld, long): void
+}
+class PlantHealth {
+  + PlantHealth(): 
+  - currentHealth: int
+  - maxHealth: int
+  + heal(int): void
+  + takeDamage(int): void
+   maxHealth: int
+   currentHealth: int
+   dead: boolean
+}
+class PlantLevel {
+  + PlantLevel(): 
+  - level: int
+  - requiredCoins: int
+  - requiredSeedPackets: int
+  - seedPackets: int
+  + levelUp(): void
+  + addSeedPackets(int): void
+  + canUpgrade(): boolean
+   requiredCoins: int
+   seedPackets: int
+   requiredSeedPackets: int
+   level: int
+}
+class PlantPlacementService {
+  + PlantPlacementService(): 
+  + canPlant(PlantType, Position, GameWorld): boolean
+}
+class PlantRegistry {
+  - PlantRegistry(): 
+  + get(PlantType): PlantDefinition
+  + register(PlantDefinition): void
+}
+class PlantSimulationSystem {
+  + PlantSimulationSystem(): 
+  + update(): void
+}
+enum PlantState << enumeration >> {
+  + PlantState(): 
+  + values(): PlantState[]
+  + valueOf(String): PlantState
+}
+class PlantSun {
+  + PlantSun(SunType, Position, int): 
+   collectable: boolean
+}
+enum PlantTag << enumeration >> {
+  + PlantTag(): 
+  + values(): PlantTag[]
+  + valueOf(String): PlantTag
+}
+class PlantTags {
+  + PlantTags(): 
+  - tags: Set<PlantTag>
+  + hasTag(PlantTag): boolean
+  + addTag(PlantTag): void
+  + removeTag(PlantTag): void
+   tags: Set<PlantTag>
+}
+enum PlantType << enumeration >> {
+  + PlantType(): 
+  + values(): PlantType[]
+  + valueOf(String): PlantType
+}
+class PlantWhatYouGotRules {
+  + PlantWhatYouGotRules(): 
+  + disableSkySunGeneration(): void
+  + applySunRestrictions(): void
+  + enableFreePlantingPhase(): void
+  + startZombieWavesCommand(): void
+  ~ manageApplyingRule(GameWorld): void
+  + setInitialSunAmount(): void
+  + restrictSunflowerSelection(): void
+  + endFreePlantingPhase(): void
+   freePlantingPhaseActive: boolean
+}
+class PoisonEffect {
+  + PoisonEffect(): 
+  - damagePerTick: int
+  + apply(Plant): void
+   damagePerTick: int
+}
+class PoisonProjectile {
+  + PoisonProjectile(int, Position, double): 
+  - damageOverTime: int
+  + move(long): void
+  + onHit(): void
+   damageOverTime: int
+}
+class Position {
+  + Position(float, float): 
+  - y: float
+  - x: float
+   x: float
+   y: float
+}
+class PositionComponent {
+  + PositionComponent(): 
+}
+class Price {
+  + Price(): 
+}
+class ProfileMenu {
+  + ProfileMenu(): 
+  - handleChangingUsername(String): void
+  - handleShowUserInfo(String): void
+  - handleChangingPassword(String): void
+  - handleChangingEmail(String): void
+  - handleChangingNickname(String): void
+  + checkCommand(Scanner): void
+}
+enum ProfileMenuCommands << enumeration >> {
+  - ProfileMenuCommands(String): 
+  - pattern: String
+  + values(): ProfileMenuCommands[]
+  + valueOf(String): ProfileMenuCommands
+   pattern: String
+}
+class ProfileMenuController {
+  + ProfileMenuController(): 
+}
+class ProgressService {
+  + ProgressService(): 
+}
+class Projectile {
+  + Projectile(int, Position, double, ProjectileType): 
+  # speed: double
+  # active: boolean
+  # type: ProjectileType
+  # damage: int
+  # position: Position
+  + onHit(): void
+  + move(long): void
+   active: boolean
+   type: ProjectileType
+   damage: int
+   position: Position
+   speed: double
+}
+class ProjectileManager {
+  + ProjectileManager(): 
+  - projectiles: List<Projectile>
+  + addProjectile(Projectile): void
+  + updateAll(long, GameWorld): void
+  + clear(): void
+  + removeProjectile(Projectile): void
+   projectiles: List<Projectile>
+}
+class ProjectileModifierAbility {
+  + ProjectileModifierAbility(): 
+  + modifyProjectiles(): void
+}
+class ProjectileSystem {
+  + ProjectileSystem(): 
+}
+class ProjectileThrowAbility {
+  + ProjectileThrowAbility(): 
+  + applyAbility(GameWorld): void
+  + update(Zombie, GameWorld, long): void
+}
+enum ProjectileType << enumeration >> {
+  + ProjectileType(): 
+  + values(): ProjectileType[]
+  + valueOf(String): ProjectileType
+}
+interface Property << interface >>
+class PushGridItemAction {
+  + PushGridItemAction(): 
+}
+class PushObjectAbility {
+  + PushObjectAbility(): 
+  + applyAbility(GameWorld): void
+  + stopPushing(GameWorld): void
+  + update(Zombie, GameWorld, long): void
+}
+class Quest {
+  + Quest(String, String, String, int, QuestCategory, QuestPriority, QuestReward): 
+  - requiredProgress: int
+  - completed: boolean
+  - title: String
+  - description: String
+  - daily: boolean
+  - id: String
+  - priority: QuestPriority
+  - currentProgress: int
+  - reward: QuestReward
+  - category: QuestCategory
+  + addProgress(int): void
+   description: String
+   category: QuestCategory
+   readyToComplete: boolean
+   title: String
+   currentProgress: int
+   reward: QuestReward
+   completed: boolean
+   daily: boolean
+   priority: QuestPriority
+   id: String
+   requiredProgress: int
+}
+enum QuestCategory << enumeration >> {
+  + QuestCategory(): 
+  + values(): QuestCategory[]
+  + valueOf(String): QuestCategory
+}
+class QuestManager {
+  + QuestManager(): 
+  - activeQuests: List<Quest>
+  - completedQuests: List<Quest>
+  + resetDailyQuests(): void
+  + addQuest(Quest): void
+  - completeQuest(Quest): void
+  + updateProgress(String, int): void
+  + getQuestsByCategory(QuestCategory): List<Quest>
+   activeQuests: List<Quest>
+   completedQuests: List<Quest>
+   questsByPriority: List<Quest>
+}
+enum QuestPriority << enumeration >> {
+  + QuestPriority(): 
+  + values(): QuestPriority[]
+  + valueOf(String): QuestPriority
+}
+class QuestReward {
+  + QuestReward(RewardType, int, String): 
+  - targetId: String
+  - type: RewardType
+  - amount: int
+   targetId: String
+   type: RewardType
+   amount: int
+}
+class RaProperty {
+  + RaProperty(): 
+}
+class RaZombie {
+  + RaZombie(): 
+}
+class Rect {
+  + Rect(float, float, float, float): 
+  + Rect(Position, float, float): 
+  + overlaps(Rect): boolean
+}
+class RedirectZombieAbility {
+  + RedirectZombieAbility(): 
+  + redirectZombies(): void
+}
+class RenderComponent {
+  + RenderComponent(): 
+}
+class Repository {
+  + Repository(): 
+}
+entity Result << record >> {
+  + Result(boolean, String): 
+  + success(): boolean
+  + message(): String
+}
+class ReverseMovement {
+  + ReverseMovement(): 
+  + move(GameWorld): void
+}
+enum RewardType << enumeration >> {
+  + RewardType(): 
+  + valueOf(String): RewardType
+  + values(): RewardType[]
+}
+class SaveOurSeedsRules {
+  + SaveOurSeedsRules(): 
+  + checkProtectedPlantEaten(Plant): void
+  + placeProtectedPlants(): void
+  + isPlantProtected(Position): boolean
+  ~ manageApplyingRule(GameWorld): void
+  + showWarningIndicators(): void
+  + markProtectedRows(): void
+   protectedPlantPositions: List<Position>
+}
+enum ScaledPropsKeys << enumeration >> {
+  + ScaledPropsKeys(): 
+  + values(): ScaledPropsKeys[]
+  + valueOf(String): ScaledPropsKeys
+}
+class ScalingData {
+  + ScalingData(): 
+}
+enum ScalingFormula << enumeration >> {
+  + ScalingFormula(): 
+  + values(): ScalingFormula[]
+  + valueOf(String): ScalingFormula
+}
+class ScalingProperty {
+  + ScalingProperty(): 
+}
+enum ScoringActionType << enumeration >> {
+  + ScoringActionType(): 
+  + values(): ScoringActionType[]
+  + valueOf(String): ScoringActionType
+}
+class Season {
+  + Season(): 
+  + setupMap(Grid): void
+  + updateWeatherConditions(Grid): void
+}
+class SeedBank {
+  + SeedBank(): 
+  - packets: List<SeedPacket>
+  + addPacket(SeedPacket): void
+  + removePacket(SeedPacket): void
+   packets: List<SeedPacket>
+   full: boolean
+   packetCount: int
+}
+class SeedPacket {
+  + SeedPacket(): 
+  - cooldown: PlantCooldown
+  - plantType: PlantType
+  + isAvailable(long): boolean
+  + startCooldown(long): void
+   cooldown: PlantCooldown
+   plantType: PlantType
+}
+class SeedPacketService {
+  + SeedPacketService(): 
+  - seedBank: SeedBank
+  + canPlant(PlantType, long): boolean
+  + findPacket(PlantType): SeedPacket
+  + registerPlanting(PlantType, long): void
+   seedBank: SeedBank
+}
+class SettingMenu {
+  + SettingMenu(): 
+  - handleChangingDifficulty(String): void
+  + checkCommand(Scanner): void
+}
+enum SettingMenuCommands << enumeration >> {
+  - SettingMenuCommands(String): 
+  - pattern: String
+  + values(): SettingMenuCommands[]
+  + valueOf(String): SettingMenuCommands
+   pattern: String
+}
+class SettingMenuController {
+  + SettingMenuController(): 
+}
+class ShadowOffset {
+  + ShadowOffset(double, double, double): 
+}
+class Shop {
+  + Shop(): 
+  + buy(User, ShopItem): void
+  + resetDailyItem(): void
+}
+class ShopItem {
+  + ShopItem(): 
+}
+enum ShopItemType << enumeration >> {
+  + ShopItemType(): 
+  + values(): ShopItemType[]
+  + valueOf(String): ShopItemType
+}
+class SignupMenu {
+  + SignupMenu(): 
+  - handleRegister(String): void
+  + checkCommand(Scanner): void
+  - handleSecurityQuestion(String): void
+}
+enum SignupMenuCommands << enumeration >> {
+  - SignupMenuCommands(String): 
+  - pattern: String
+  + values(): SignupMenuCommands[]
+  + valueOf(String): SignupMenuCommands
+   pattern: String
+}
+class SignupMenuController {
+  + SignupMenuController(): 
+  + manageRegister(String, String, String, String, String, String): Result?
+  - isUsernameCorrect(String): boolean
+  - isEmailCorrect(String): boolean
+  - isPasswordCorrect(String): boolean
+  - isNicknameCorrect(String): boolean
+}
+class SkySun {
+  + SkySun(SunType, Position, int, long, long): 
+  - spawnTick: long
+  - landingTick: long
+  + getRemainingTicks(long): long
+  + getRemainingSeconds(long): double
+   landingTick: long
+   collectable: boolean
+   spawnTick: long
+}
+class SlowEffect {
+  + SlowEffect(): 
+  - multiplier: double
+  + apply(Plant): void
+   multiplier: double
+}
+class SmashAttack {
+  + SmashAttack(): 
+  + executeAttack(GameWorld): void
+}
+class Snorkel {
+  + Snorkel(): 
+}
+class SnorkelProperty {
+  + SnorkelProperty(): 
+}
+class SnorkelTakingDamage {
+  + SnorkelTakingDamage(): 
+  + takeDamage(GameWorld, double): void
+}
+class SpawnOnDestructionAbility {
+  + SpawnOnDestructionAbility(): 
+  + update(Zombie, GameWorld, long): void
+  + applyAbility(GameWorld): void
+}
+class SpawningSystem {
+  + SpawningSystem(): 
+}
+class SpawningSystem {
+  + SpawningSystem(): 
+}
+class SpecialLevelRules {
+  + SpecialLevelRules(): 
+  ~ manageApplyingRule(GameWorld): void
+}
+class StandardTakingDamage {
+  + StandardTakingDamage(): 
+  + takeDamage(GameWorld, double): void
+}
+class StationaryMovement {
+  + StationaryMovement(): 
+  + move(GameWorld): void
+}
+class StatsData {
+  + StatsData(): 
+  + getStatTier(ZombieStatsType): ZombieStatTier
+  - addStats(ZombieStatsType, ZombieStatTier): void
+  + hasStat(ZombieStatsType): boolean
+}
+class StunEffect {
+  + StunEffect(): 
+  + apply(Plant): void
+}
+class Sun {
+  + Sun(): 
+  # sourceType: SunSourceType
+  # position: Position
+  # type: SunType
+  # state: SunState
+  # value: int
+   state: SunState
+   type: SunType
+   value: int
+   sourceType: SunSourceType
+   collectable: boolean
+   position: Position
+}
+class SunCollector {
+  + SunCollector(): 
+  - processRadioactiveExplosion(Sun): void
+  + collect(Position): void
+  - removeSun(Sun): void
+  - collectSun(Sun): void
+}
+class SunDropScheduler {
+  + SunDropScheduler(): 
+  - lastSpawnTick: long
+  + calculateSpawnInterval(): long
+  + registerSpawn(): void
+  + shouldSpawnSun(): boolean
+   lastSpawnTick: long
+}
+class SunFactory {
+  - SunFactory(): 
+  + createPlantSun(Position, SunType): Sun?
+  + createSun(SunType, SunSourceType, Position): Sun?
+  + createSkySun(Position): Sun?
+  - rollSkySunType(): SunType?
+}
+class SunProductionAbility {
+  + SunProductionAbility(): 
+  - strategy: SunProductionStrategy
+  + produceSun(): void
+   strategy: SunProductionStrategy
+}
+interface SunProductionStrategy << interface >> {
+  + produceSun(Plant, GameWorld): void
+}
+class SunSimulationSystem {
+  + SunSimulationSystem(): 
+  + update(): void
+}
+enum SunSourceType << enumeration >> {
+  + SunSourceType(): 
+  + values(): SunSourceType[]
+  + valueOf(String): SunSourceType
+}
+class SunSpawner {
+  + SunSpawner(): 
+  - registerSun(Sun): void
+  + spawnSkySun(): Sun
+  - generateRandomPosition(): Position?
+}
+enum SunState << enumeration >> {
+  + SunState(): 
+  + values(): SunState[]
+  + valueOf(String): SunState
+}
+class SunStealAbility {
+  + SunStealAbility(): 
+  + update(Zombie, GameWorld, long): void
+  + applyAbility(GameWorld): void
+}
+enum SunType << enumeration >> {
+  + SunType(): 
+  + values(): SunType[]
+  + valueOf(String): SunType
+}
+class SurfBoardAbility {
+  + SurfBoardAbility(): 
+  + update(Zombie, GameWorld, long): void
+  + applyAbility(GameWorld): void
+}
+interface TakingDamageStrategy << interface >> {
+  + takeDamage(GameWorld, double): void
+}
+interface TargetingStrategy << interface >> {
+  + selectTargets(Plant, GameWorld): List<Zombie>
+}
+class TickProcessor {
+  + TickProcessor(): 
+  + process(): void
+  + removeSystem(TickSystem): void
+  + addSystem(TickSystem): void
+}
+interface TickSystem << interface >> {
+  + update(): void
+}
+class TimedEffect {
+  + TimedEffect(): 
+  + isExpired(long): boolean
+}
+class TimedWarRules {
+  + TimedWarRules(): 
+  + checkSunProductionQuota(): boolean
+  + initializeTimer(): void
+  + startCountdownTimer(): void
+  + checkZombieKillQuota(): boolean
+  ~ manageApplyingRule(GameWorld): void
+  + endLevelOnTimerExpire(): void
+  + updateTimerDisplay(): void
+   requiredKills: int
+   requiredSun: int
+   remainingTime: int
+}
+class TombRaiser {
+  + TombRaiser(): 
+}
+class TombRaiserAbility {
+  + TombRaiserAbility(): 
+}
+class TombRaiserProperty {
+  + TombRaiserProperty(): 
+}
+class TombStone {
+  + TombStone(): 
+}
+class TransformAttack {
+  + TransformAttack(): 
+  + executeAttack(GameWorld): void
+}
+enum TravelLogCommands << enumeration >> {
+  - TravelLogCommands(String): 
+  - pattern: String
+  + values(): TravelLogCommands[]
+  + valueOf(String): TravelLogCommands
+   pattern: String
+}
+class TravelLogMenu {
+  + TravelLogMenu(): 
+  + checkCommand(Scanner): void
+}
+class TravelLogMenuController {
+  + TravelLogMenuController(): 
+}
+class Troglobite {
+  + Troglobite(): 
+}
+class TroglobiteProperty {
+  + TroglobiteProperty(): 
+}
+class User {
+  + User(): 
+  - unlockedSeasons: List<String>
+  - newsList: List<News>
+  - maxMeowPoint: int
+  - questManager: QuestManager
+  - completedMiniGames: List<String>
+  - completedSpecialLevels: List<String>
+  - currentProgress: GameProgress
+  - collection: Collection
+  - levelStars: Map<String, Integer>
+  - nickname: String
+  - chapterCompletion: Map<String, Boolean>
+  - coins: int
+  - gamesPlayed: int
+  - totalStarsEarned: int
+  - username: String
+  - seasonProgress: Map<Season, Integer>
+  - gems: int
+   collection: Collection
+   coins: int
+   newsList: List<News>
+   gems: int
+   unlockedSeasons: List<String>
+   completedMiniGames: List<String>
+   questManager: QuestManager
+   maxMeowPoint: int
+   levelStars: Map<String, Integer>
+   chapterCompletion: Map<String, Boolean>
+   totalStarsEarned: int
+   completedSpecialLevels: List<String>
+   gamesPlayed: int
+   username: String
+   nickname: String
+   currentProgress: GameProgress
+   seasonProgress: Map<Season, Integer>
+}
+class Vase {
+  + Vase(): 
+}
+class VaseBreakSystem {
+  + VaseBreakSystem(): 
+}
+class VaseBreakerRules {
+  + VaseBreakerRules(): 
+  ~ manageApplyingRule(GameWorld): void
+}
+enum VaseType << enumeration >> {
+  + VaseType(): 
+  + valueOf(String): VaseType
+  + values(): VaseType[]
+}
+class Vector {
+  + Vector(double, double, double): 
+  + Vector(double, double): 
+}
+class WallnutBowlingRules {
+  + WallnutBowlingRules(): 
+  ~ manageApplyingRule(GameWorld): void
+}
+class Wave {
+  + Wave(): 
+  - difficulty: int
+  - finalWave: boolean
+  - zombies: List<Zombie>
+  - number: int
+  - delayTicks: long
+  + addZombie(Zombie): void
+  + removeZombie(Zombie): void
+   difficulty: int
+   number: int
+   zombies: List<Zombie>
+   finalWave: boolean
+   delayTicks: long
+}
+class WaveSimulationSystem {
+  + WaveSimulationSystem(): 
+  + update(): void
+}
+class Wizard {
+  + Wizard(): 
+}
+class WizardProperty {
+  + WizardProperty(): 
+}
+interface WorldRule << interface >>
+class Zombie {
+  + Zombie(): 
+}
+interface ZombieAbility << interface >> {
+  + update(Zombie, GameWorld, long): void
+  + applyAbility(GameWorld): void
+}
+interface ZombieAction << interface >> {
+  + execute(Zombie): void
+}
+class ZombieBossProperty {
+  + ZombieBossProperty(): 
+}
+class ZombieFactory {
+  + ZombieFactory(): 
+  + buildZombie(OrdinaryZombieProperty, GameWorld, double): Zombie
+}
+class ZombieJsonParserService {
+  + ZombieJsonParserService(): 
+  + parseAll(String): Map<String, OrdinaryZombieProperty>
+  - parseArmorEntries(JsonArray): List<ArmorProperty>?
+  - parseZombieEntry(JsonObject, Map<String, ArmorProperty>): OrdinaryZombieProperty?
+}
+class ZombieProperty {
+  + ZombieProperty(): 
+}
+class ZombieRegistry {
+  + ZombieRegistry(): 
+  + register(ZombieDefinition): void
+  + get(String): ZombieDefinition
+}
+class ZombieSimulationSystem {
+  + ZombieSimulationSystem(): 
+  + update(): void
+}
+enum ZombieSize << enumeration >> {
+  + ZombieSize(): 
+  + values(): ZombieSize[]
+  + valueOf(String): ZombieSize
+}
+enum ZombieStatTier << enumeration >> {
+  - ZombieStatTier(String): 
+  - tierValue: String
+  + values(): ZombieStatTier[]
+  + valueOf(String): ZombieStatTier
+   tierValue: String
+}
+enum ZombieState << enumeration >> {
+  + ZombieState(): 
+  + values(): ZombieState[]
+  + valueOf(String): ZombieState
+}
+enum ZombieStatsType << enumeration >> {
+  + ZombieStatsType(): 
+  + values(): ZombieStatsType[]
+  + valueOf(String): ZombieStatsType
+}
+class ZombotanyRules {
+  + ZombotanyRules(): 
+  ~ manageApplyingRule(GameWorld): void
+}
+class spawnableZombies {
+  + spawnableZombies(): 
+}
+
+AbstractPlantAbility       -[#008200,dashed]-^  PlantAbility              
+AbstractZombieAbility      -[#008200,dashed]-^  ZombieAbility             
+AllStarProperty            -[#000082,plain]-^  ZombieProperty            
+AncientEgyptSeason         -[#000082,plain]-^  Season                    
+App                       "1" *-[#595959,plain]-> "currentProgress\n1" GameProgress              
+App                       "1" *-[#595959,plain]-> "currentMenu\n1" Menu                      
+App                       "1" *-[#595959,plain]-> "allPlants\n*" Plant                     
+App                       "1" *-[#595959,plain]-> "allUsers\n*" User                      
+App                       "1" *-[#595959,plain]-> "allZombies\n*" Zombie                    
+ArcadeCabinet             "1" *-[#595959,plain]-> "initialPause\n1" InitialPause              
+ArcadeCabinetProperty     "1" *-[#595959,plain]-> "damagePhases\n1" DamagePhases              
+ArcadeCabinetProperty     "1" *-[#595959,plain]-> "plantingRestrictions\n1" FilterList                
+ArcadeCabinetProperty     "1" *-[#595959,plain]-> "initialPhase\n1" MaxMin                    
+ArcadeCabinetProperty     "1" *-[#595959,plain]-> "popAnimRenderOffset\n1" Offset                    
+ArcadeCabinetProperty     "1" *-[#595959,plain]-> "scalingProperty\n1" ScalingProperty           
+ArcadeCabinetProperty     "1" *-[#595959,plain]-> "zombieTypesToSpawn\n*" spawnableZombies          
+ArcadeProperty            "1" *-[#595959,plain]-> "actions\n*" ZombieAction              
+ArmingAbility              -[#000082,plain]-^  PassiveAbility            
+ArmorProperty             "1" *-[#595959,plain]-> "armorFlags\n*" ArmorFlag                 
+ArmorProperty             "1" *-[#595959,plain]-> "armorLayers\n*" ArmorLayers               
+ArmorProperty             "1" *-[#595959,plain]-> "armorType\n1" ArmorType                 
+ArmoredTakingDamage        -[#008200,dashed]-^  TakingDamageStrategy      
+AttackAbility              -[#000082,plain]-^  AbstractPlantAbility      
+AttackAbility             "1" *-[#595959,plain]-> "attackStrategy\n1" AttackStrategy            
+AttackAbility             "1" *-[#595959,plain]-> "targetingStrategy\n1" TargetingStrategy         
+AuraAbility                -[#000082,plain]-^  PassiveAbility            
+Barrel                     -[#000082,plain]-^  Obstacle                  
+BeghouledRules             -[#000082,plain]-^  MinigameRules             
+BigWaveBeachSeason         -[#000082,plain]-^  Season                    
+BowlingProjectile          -[#000082,plain]-^  Projectile                
+BurnEffect                 -[#000082,plain]-^  TimedEffect               
+CamelSegmentAbility        -[#000082,plain]-^  AbstractZombieAbility     
+Cell                      "1" *-[#595959,plain]-> "type\n1" CellType                  
+Cell                      "1" *-[#595959,plain]-> "obstacle\n1" Obstacle                  
+Cell                      "1" *-[#595959,plain]-> "currentPlant\n1" Plant                     
+Cell                      "1" *-[#595959,plain]-> "position\n1" Position                  
+Cell                      "1" *-[#595959,plain]-> "position\n1" Position                  
+ChargeAbility              -[#000082,plain]-^  PassiveAbility            
+ChargeMovement             -[#008200,dashed]-^  MovementStrategy          
+CharmEffect                -[#000082,plain]-^  TimedEffect               
+Collection                "1" *-[#595959,plain]-> "availablePlants\n*" Plant                     
+Collection                "1" *-[#595959,plain]-> "seenZombies\n*" Zombie                    
+CollectionMenu             -[#008200,dashed]-^  AppMenu                   
+CollectionMenuCommands     -[#008200,dashed]-^  Commands                  
+CollectionMenuController   -[#008200,dashed]-^  Controller                
+ConveyorBeltRules          -[#000082,plain]-^  SpecialLevelRules         
+DailyShopItem              -[#000082,plain]-^  ShopItem                  
+DailyZombieSpawnService   "1" *-[#595959,plain]-> "patterns\n*" DailyZombieSpawnPattern   
+DamagePhases               +-[#820000,plain]-  ArcadeCabinetProperty     
+DamagePhases              "1" *-[#595959,plain]-> "phases\n*" Phase                     
+DarkAgesSeason             -[#000082,plain]-^  Season                    
+DarkWizardZapAction        -[#008200,dashed]-^  ZombieAction              
+DeadLineRules              -[#000082,plain]-^  SpecialLevelRules         
+DynamiteThrowAbility       -[#000082,plain]-^  AbstractZombieAbility     
+EatAttack                  -[#008200,dashed]-^  AttackStrategy            
+Effect                    "1" *-[#595959,plain]-> "type\n1" EffectType                
+EffectSimulationSystem     -[#008200,dashed]-^  TickSystem                
+EgyptBossProperty          -[#000082,plain]-^  ZombieBossProperty        
+EightiesArcadePushAction   -[#008200,dashed]-^  ZombieAction              
+ElementalTakingDamage      -[#008200,dashed]-^  TakingDamageStrategy      
+EnterMenu                  -[#008200,dashed]-^  AppMenu                   
+EnterMenuCommands          -[#008200,dashed]-^  Commands                  
+EnterMenuController        -[#008200,dashed]-^  Controller                
+ExplodeAbility             -[#000082,plain]-^  AbstractPlantAbility      
+ExplodeAbility            "1" *-[#595959,plain]-> "strategy\n1" ExplosionStrategy         
+ExplorerProperty          "1" *-[#595959,plain]-> "plantsToEat\n1" FilterList                
+ExplorerProperty           -[#000082,plain]-^  ZombieProperty            
+FilterList                "1" *-[#595959,plain]-> "listType\n1" FilterListType            
+FireProjectile             -[#000082,plain]-^  Projectile                
+FishermanAbility           -[#000082,plain]-^  AbstractZombieAbility     
+FishermanProperty         "1" *-[#595959,plain]-> "plantablePlants\n*" PlantType                 
+FishermanProperty          -[#000082,plain]-^  ZombieProperty            
+FlyingMovement             -[#008200,dashed]-^  MovementStrategy          
+FreezeEffect               -[#000082,plain]-^  TimedEffect               
+FrostBiteCavesSeason       -[#000082,plain]-^  Season                    
+GameMenu                   -[#008200,dashed]-^  AppMenu                   
+GameMenuCommands           -[#008200,dashed]-^  Commands                  
+GameMenuController         -[#008200,dashed]-^  Controller                
+GameProgress              "1" *-[#595959,plain]-> "currentSeason\n1" Season                    
+GameSimulationEngine      "1" *-[#595959,plain]-> "gameClock\n1" GameClock                 
+GameSimulationEngine      "1" *-[#595959,plain]-> "gameWorld\n1" GameWorld                 
+GameSimulationEngine      "1" *-[#595959,plain]-> "tickProcessor\n1" TickProcessor             
+GameStateSimulationSystem  -[#008200,dashed]-^  TickSystem                
+GameWorld                 "1" *-[#595959,plain]-> "gameState\n1" GameState                 
+GameWorld                 "1" *-[#595959,plain]-> "grid\n1" Grid                      
+GameWorld                 "1" *-[#595959,plain]-> "currentSeason\n1" Season                    
+GameWorld                 "1" *-[#595959,plain]-> "suns\n*" Sun                       
+GameWorld                 "1" *-[#595959,plain]-> "worldRule\n1" WorldRule                 
+GargantuarProperty        "1" *-[#595959,plain]-> "healthThresholdToImpAmmoLayers\n*" HealthThresholdToImpData  
+GargantuarProperty        "1" *-[#595959,plain]-> "impType\n1" ImpType                   
+GargantuarProperty        "1" *-[#595959,plain]-> "almanacOffset\n1" Offset                    
+GargantuarProperty         -[#000082,plain]-^  ZombieProperty            
+GlobalCommand              -[#008200,dashed]-^  Commands                  
+GraveSpawnAbility          -[#000082,plain]-^  AbstractZombieAbility     
+Greenhouse                "1" *-[#595959,plain]-> "pots\n*" GreenhousePot             
+GreenhousePlant           "1" *-[#595959,plain]-> "greenhouseType\n1" GreenhousePlantType       
+GreenhousePlant           "1" *-[#595959,plain]-> "plantType\n1" PlantType                 
+GreenhousePot             "1" *-[#595959,plain]-> "plant\n1" GreenhousePlant           
+GreenhousePot             "1" *-[#595959,plain]-> "position\n1" Position                  
+GreenhouseService         "1" *-[#595959,plain]-> "greenhouse\n1" Greenhouse                
+GreenhouseService         "1" *-[#595959,plain]-> "boostInventory\n1" PlantBoostInventory       
+Grid                      "1" *-[#595959,plain]-> "cells\n*" Cell                      
+HunterProperty            "1" *-[#595959,plain]-> "actions\n*" ZombieAction              
+HunterProperty             -[#000082,plain]-^  ZombieProperty            
+IceAgeDodoProperty        "1" *-[#595959,plain]-> "gridItemsToFlyOver\n1" FilterList                
+IceAgeDodoProperty         -[#000082,plain]-^  ZombieProperty            
+IceAgeProjectileAction     -[#008200,dashed]-^  ZombieAction              
+IceBlock                   -[#000082,plain]-^  Obstacle                  
+IceProjectile              -[#000082,plain]-^  Projectile                
+ImpThrowAbility            -[#000082,plain]-^  AbstractZombieAbility     
+InitialPause               +-[#820000,plain]-  ArcadeCabinet             
+InstantKillAttack          -[#008200,dashed]-^  AttackStrategy            
+InvulnerableTakingDamage   -[#008200,dashed]-^  TakingDamageStrategy      
+IzombieRules               -[#000082,plain]-^  MinigameRules             
+JesterTakingDamage         -[#008200,dashed]-^  TakingDamageStrategy      
+JugglerProperty           "1" *-[#595959,plain]-> "launchAcceleration\n1" LaunchAcceleration        
+JugglerProperty           "1" *-[#595959,plain]-> "launchHeight\n1" MaxMin                    
+JugglerProperty            -[#000082,plain]-^  ZombieProperty            
+KingAuraAbility            -[#000082,plain]-^  AbstractZombieAbility     
+KingProperty              "1" *-[#595959,plain]-> "validKnightTargets\n*" KnightTargets             
+KingProperty              "1" *-[#595959,plain]-> "plantablePlants\n*" PlantType                 
+KingProperty               -[#000082,plain]-^  ZombieProperty            
+LaserAttack                -[#008200,dashed]-^  AttackStrategy            
+LaunchAcceleration         +-[#820000,plain]-  JugglerProperty           
+LobbedProjectile           -[#000082,plain]-^  Projectile                
+LockedPlantsRules          -[#000082,plain]-^  SpecialLevelRules         
+LostCityProperty           -[#000082,plain]-^  ZombieProperty            
+LovePlantsRules            -[#000082,plain]-^  SpecialLevelRules         
+MainMenu                   -[#008200,dashed]-^  AppMenu                   
+MainMenuCommands           -[#008200,dashed]-^  Commands                  
+MainMenuController         -[#008200,dashed]-^  Controller                
+Menu                      "1" *-[#595959,plain]-> "menu\n1" AppMenu                   
+Menu                       -[#595959,dashed]->  EnterMenu                 : "«create»"
+Menu                       -[#595959,dashed]->  GameMenu                  : "«create»"
+Menu                       -[#595959,dashed]->  MainMenu                  : "«create»"
+Menu                       -[#595959,dashed]->  NewsMenu                  : "«create»"
+Menu                       -[#595959,dashed]->  ProfileMenu               : "«create»"
+Menu                       -[#595959,dashed]->  SettingMenu               : "«create»"
+Menu                       -[#595959,dashed]->  SignupMenu                : "«create»"
+Menu                       -[#595959,dashed]->  TravelLogMenu             : "«create»"
+MinigameRules             "1" *-[#595959,plain]-> "worldRule\n1" WorldRule                 
+NewsMenu                   -[#008200,dashed]-^  AppMenu                   
+NewsMenuCommands           -[#008200,dashed]-^  Commands                  
+NewsMenuController         -[#008200,dashed]-^  Controller                
+NewspaperArmorProperty     -[#000082,plain]-^  ArmorProperty             
+NightOpsRules              -[#000082,plain]-^  SpecialLevelRules         
+NormalProjectile           -[#000082,plain]-^  Projectile                
+OctopusProjectileAction    -[#008200,dashed]-^  ZombieAction              
+OctopusProperty           "1" *-[#595959,plain]-> "actions\n*" ZombieAction              
+OctopusProperty            -[#000082,plain]-^  ZombieProperty            
+OctopusThrowAbility        -[#000082,plain]-^  AbstractZombieAbility     
+OrdinaryZombieProperty    "1" *-[#595959,plain]-> "hypnoShroomOffset\n1" Offset                    
+OrdinaryZombieProperty     -[#000082,plain]-^  ZombieProperty            
+PassiveAbility             -[#000082,plain]-^  AbstractPlantAbility      
+PermanentEffect            -[#000082,plain]-^  Effect                    
+Phase                      +-[#820000,plain]-  ArcadeCabinetProperty     
+Plant                     "1" *-[#595959,plain]-> "abilities\n*" PlantAbility              
+Plant                     "1" *-[#595959,plain]-> "stats\n1" PlantDefinition           
+Plant                     "1" *-[#595959,plain]-> "plantFoodState\n1" PlantFoodState            
+Plant                     "1" *-[#595959,plain]-> "health\n1" PlantHealth               
+Plant                     "1" *-[#595959,plain]-> "level\n1" PlantLevel                
+Plant                     "1" *-[#595959,plain]-> "state\n1" PlantState                
+Plant                     "1" *-[#595959,plain]-> "position\n1" Position                  
+PlantBoostInventory       "1" *-[#595959,plain]-> "boostedPlants\n*" PlantType                 
+PlantDefinition           "1" *-[#595959,plain]-> "abilities\n*" PlantAbility              
+PlantDefinition           "1" *-[#595959,plain]-> "category\n1" PlantCategory             
+PlantDefinition           "1" *-[#595959,plain]-> "tags\n1" PlantTags                 
+PlantDefinition           "1" *-[#595959,plain]-> "type\n1" PlantType                 
+PlantDefinitionBuilder    "1" *-[#595959,plain]-> "category\n1" PlantCategory             
+PlantDefinitionBuilder    "1" *-[#595959,plain]-> "tags\n1" PlantTags                 
+PlantDefinitionBuilder    "1" *-[#595959,plain]-> "type\n1" PlantType                 
+PlantFactory               -[#595959,dashed]->  Plant                     : "«create»"
+PlantFactory               -[#595959,dashed]->  PlantHealth               : "«create»"
+PlantFoodAbility           -[#000082,plain]-^  AbstractPlantAbility      
+PlantFoodAbility          "1" *-[#595959,plain]-> "strategy\n1" PlantFoodStrategy         
+PlantFoodService          "1" *-[#595959,plain]-> "gameWorld\n1" GameWorld                 
+PlantFoodService          "1" *-[#595959,plain]-> "inventory\n1" PlantFoodInventory        
+PlantRegistry             "1" *-[#595959,plain]-> "DEFINITIONS\n*" PlantDefinition           
+PlantRegistry             "1" *-[#595959,plain]-> "DEFINITIONS\n*" PlantType                 
+PlantSimulationSystem      -[#008200,dashed]-^  TickSystem                
+PlantSun                   -[#000082,plain]-^  Sun                       
+PlantTags                 "1" *-[#595959,plain]-> "tags\n*" PlantTag                  
+PlantWhatYouGotRules       -[#000082,plain]-^  SpecialLevelRules         
+PoisonEffect               -[#000082,plain]-^  TimedEffect               
+PoisonProjectile           -[#000082,plain]-^  Projectile                
+Price                     "1" *-[#595959,plain]-> "currencyType\n1" CurrencyType              
+ProfileMenu                -[#008200,dashed]-^  AppMenu                   
+ProfileMenuCommands        -[#008200,dashed]-^  Commands                  
+ProfileMenuController      -[#008200,dashed]-^  Controller                
+Projectile                 -[#000082,plain]-^  Entity                    
+Projectile                "1" *-[#595959,plain]-> "position\n1" Position                  
+Projectile                "1" *-[#595959,plain]-> "type\n1" ProjectileType            
+ProjectileManager         "1" *-[#595959,plain]-> "projectiles\n*" Projectile                
+ProjectileModifierAbility  -[#000082,plain]-^  PassiveAbility            
+ProjectileThrowAbility     -[#000082,plain]-^  AbstractZombieAbility     
+PushGridItemAction        "1" *-[#595959,plain]-> "pushableGridItems\n1" FilterList                
+PushGridItemAction        "1" *-[#595959,plain]-> "pushRectangle\n1" Rect                      
+PushObjectAbility          -[#000082,plain]-^  AbstractZombieAbility     
+Quest                     "1" *-[#595959,plain]-> "category\n1" QuestCategory             
+Quest                     "1" *-[#595959,plain]-> "priority\n1" QuestPriority             
+Quest                     "1" *-[#595959,plain]-> "reward\n1" QuestReward               
+QuestManager              "1" *-[#595959,plain]-> "activeQuests\n*" Quest                     
+QuestReward               "1" *-[#595959,plain]-> "type\n1" RewardType                
+RaProperty                 -[#000082,plain]-^  ZombieProperty            
+Rect                      "1" *-[#595959,plain]-> "position\n1" Position                  
+Rect                       -[#595959,dashed]->  Position                  : "«create»"
+RedirectZombieAbility      -[#000082,plain]-^  PassiveAbility            
+RenderComponent           "1" *-[#595959,plain]-> "shadowOffset\n1" ShadowOffset              
+ReverseMovement            -[#008200,dashed]-^  MovementStrategy          
+SaveOurSeedsRules          -[#000082,plain]-^  SpecialLevelRules         
+ScalingData               "1" *-[#595959,plain]-> "formula\n1" ScalingFormula            
+ScalingProperty           "1" *-[#595959,plain]-> "scaleProps\n*" ScaledPropsKeys           
+ScalingProperty           "1" *-[#595959,plain]-> "scaleProps\n*" ScalingData               
+Season                    "1" *-[#595959,plain]-> "seasonObstacles\n*" Obstacle                  
+SeedBank                  "1" *-[#595959,plain]-> "packets\n*" SeedPacket                
+SeedPacket                "1" *-[#595959,plain]-> "cooldown\n1" PlantCooldown             
+SeedPacket                "1" *-[#595959,plain]-> "plantType\n1" PlantType                 
+SeedPacketService         "1" *-[#595959,plain]-> "seedBank\n1" SeedBank                  
+SettingMenu                -[#008200,dashed]-^  AppMenu                   
+SettingMenuCommands        -[#008200,dashed]-^  Commands                  
+SettingMenuController      -[#008200,dashed]-^  Controller                
+ShadowOffset               -[#000082,plain]-^  Offset                    
+Shop                      "1" *-[#595959,plain]-> "dailyItem\n1" DailyShopItem             
+Shop                      "1" *-[#595959,plain]-> "permanentItems\n*" ShopItem                  
+ShopItem                  "1" *-[#595959,plain]-> "price\n1" Price                     
+ShopItem                  "1" *-[#595959,plain]-> "shopItemType\n1" ShopItemType              
+SignupMenu                 -[#008200,dashed]-^  AppMenu                   
+SignupMenuCommands         -[#008200,dashed]-^  Commands                  
+SkySun                     -[#000082,plain]-^  Sun                       
+SlowEffect                 -[#000082,plain]-^  TimedEffect               
+SmashAttack                -[#008200,dashed]-^  AttackStrategy            
+SnorkelProperty           "1" *-[#595959,plain]-> "damageWhileSubmerged\n1" FilterList                
+SnorkelTakingDamage        -[#008200,dashed]-^  TakingDamageStrategy      
+SpawnOnDestructionAbility  -[#000082,plain]-^  AbstractZombieAbility     
+SpecialLevelRules         "1" *-[#595959,plain]-> "worldRule\n1" WorldRule                 
+StandardTakingDamage       -[#008200,dashed]-^  TakingDamageStrategy      
+StationaryMovement         -[#008200,dashed]-^  MovementStrategy          
+StatsData                 "1" *-[#595959,plain]-> "stats\n*" ZombieStatTier            
+StatsData                 "1" *-[#595959,plain]-> "stats\n*" ZombieStatsType           
+StunEffect                 -[#000082,plain]-^  TimedEffect               
+Sun                       "1" *-[#595959,plain]-> "position\n1" Position                  
+Sun                       "1" *-[#595959,plain]-> "sourceType\n1" SunSourceType             
+Sun                       "1" *-[#595959,plain]-> "state\n1" SunState                  
+Sun                       "1" *-[#595959,plain]-> "type\n1" SunType                   
+SunCollector              "1" *-[#595959,plain]-> "gameWorld\n1" GameWorld                 
+SunDropScheduler          "1" *-[#595959,plain]-> "gameClock\n1" GameClock                 
+SunDropScheduler          "1" *-[#595959,plain]-> "gameWorld\n1" GameWorld                 
+SunProductionAbility       -[#000082,plain]-^  AbstractPlantAbility      
+SunProductionAbility      "1" *-[#595959,plain]-> "strategy\n1" SunProductionStrategy     
+SunSimulationSystem        -[#008200,dashed]-^  TickSystem                
+SunSpawner                "1" *-[#595959,plain]-> "gameWorld\n1" GameWorld                 
+SunStealAbility            -[#000082,plain]-^  AbstractZombieAbility     
+SurfBoardAbility           -[#000082,plain]-^  AbstractZombieAbility     
+TickProcessor             "1" *-[#595959,plain]-> "systems\n*" TickSystem                
+TimedEffect                -[#000082,plain]-^  Effect                    
+TimedWarRules              -[#000082,plain]-^  SpecialLevelRules         
+TombRaiserProperty         -[#000082,plain]-^  ZombieProperty            
+TombStone                  -[#000082,plain]-^  Obstacle                  
+TransformAttack            -[#008200,dashed]-^  AttackStrategy            
+TravelLogCommands          -[#008200,dashed]-^  Commands                  
+TravelLogMenu              -[#008200,dashed]-^  AppMenu                   
+TravelLogMenuController    -[#008200,dashed]-^  Controller                
+TroglobiteProperty        "1" *-[#595959,plain]-> "impType\n1" ImpType                   
+TroglobiteProperty        "1" *-[#595959,plain]-> "actions\n*" ZombieAction              
+TroglobiteProperty         -[#000082,plain]-^  ZombieProperty            
+User                      "1" *-[#595959,plain]-> "collection\n1" Collection                
+User                      "1" *-[#595959,plain]-> "currentProgress\n1" GameProgress              
+User                      "1" *-[#595959,plain]-> "newsList\n*" News                      
+User                      "1" *-[#595959,plain]-> "questManager\n1" QuestManager              
+User                      "1" *-[#595959,plain]-> "seasonProgress\n*" Season                    
+Vase                       -[#000082,plain]-^  Obstacle                  
+VaseBreakerRules           -[#000082,plain]-^  MinigameRules             
+WallnutBowlingRules        -[#000082,plain]-^  MinigameRules             
+Wave                      "1" *-[#595959,plain]-> "zombies\n*" Zombie                    
+WaveSimulationSystem       -[#008200,dashed]-^  TickSystem                
+WizardProperty            "1" *-[#595959,plain]-> "actions\n*" ZombieAction              
+WizardProperty             -[#000082,plain]-^  ZombieProperty            
+Zombie                    "1" *-[#595959,plain]-> "attackStrategy\n1" AttackStrategy            
+Zombie                    "1" *-[#595959,plain]-> "world\n1" GameWorld                 
+Zombie                    "1" *-[#595959,plain]-> "movementStrategy\n1" MovementStrategy          
+Zombie                    "1" *-[#595959,plain]-> "targetPlant\n1" Plant                     
+Zombie                    "1" *-[#595959,plain]-> "position\n1" Position                  
+Zombie                    "1" *-[#595959,plain]-> "propertyData\n1" Property                  
+Zombie                    "1" *-[#595959,plain]-> "abilities\n*" ZombieAbility             
+ZombieBossProperty        "1" *-[#595959,plain]-> "column\n1" MaxMin                    
+ZombieBossProperty         -[#008200,dashed]-^  Property                  
+ZombieBossProperty        "1" *-[#595959,plain]-> "hitRect\n1" Rect                      
+ZombieBossProperty        "1" *-[#595959,plain]-> "shadowOffset\n1" ShadowOffset              
+ZombieBossProperty        "1" *-[#595959,plain]-> "gridExtents\n1" Vector                    
+ZombieProperty             -[#008200,dashed]-^  Property                  
+ZombieProperty            "1" *-[#595959,plain]-> "attackRect\n1" Rect                      
+ZombieProperty            "1" *-[#595959,plain]-> "scalingProps\n1" ScalingProperty           
+ZombieProperty            "1" *-[#595959,plain]-> "shadowOffset\n1" ShadowOffset              
+ZombieProperty            "1" *-[#595959,plain]-> "zombieStats\n1" StatsData                 
+ZombieProperty            "1" *-[#595959,plain]-> "artCenter\n1" Vector                    
+ZombieProperty            "1" *-[#595959,plain]-> "zombieSize\n1" ZombieSize                
+ZombieSimulationSystem     -[#008200,dashed]-^  TickSystem                
+ZombotanyRules             -[#000082,plain]-^  MinigameRules             
+spawnableZombies           +-[#820000,plain]-  ArcadeCabinetProperty     
+@enduml
