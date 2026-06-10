@@ -2,6 +2,7 @@ package app.model.user;
 
 import app.model.Collection;
 import app.model.News;
+import game.service.quest.QuestManager;
 
 import java.util.List;
 
@@ -14,6 +15,7 @@ public class User {
     private int maxMeowPoint;
     private List<News> newsList;
     private Collection collection;
+    private QuestManager questManager;
 
     public String getUsername() {
         return username;
@@ -45,5 +47,13 @@ public class User {
 
     public Collection getCollection() {
         return collection;
+    }
+
+    public QuestManager getQuestManager() {
+        return questManager;
+    }
+
+    public void setQuestManager(QuestManager questManager) {
+        this.questManager = questManager;
     }
 }
