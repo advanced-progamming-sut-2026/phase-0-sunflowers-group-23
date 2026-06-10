@@ -2,8 +2,10 @@ package app.model.user;
 
 import app.model.Collection;
 import app.model.News;
+import game.world.seasons.Season;
 
 import java.util.List;
+import java.util.Map;
 
 public class User {
     private String username;
@@ -14,6 +16,15 @@ public class User {
     private int maxMeowPoint;
     private List<News> newsList;
     private Collection collection;
+
+    private Map<Season, Integer> seasonProgress;            // Season -> highest level completed
+    private List<String> unlockedSeasons;                   // Seasons unlocked by user
+    private List<String> completedSpecialLevels;            // Special level IDs completed
+    private List<String> completedMiniGames;                // Mini-game IDs completed
+    private int totalStarsEarned;                           // Total stars across all levels
+    private Map<String, Integer> levelStars;                // Level ID -> stars earned (0-3)
+    private Map<String, Boolean> chapterCompletion;         // Chapter ID -> completed status
+    private GameProgress currentProgress;                   // Current game progress (save point)
 
     public String getUsername() {
         return username;
@@ -45,5 +56,37 @@ public class User {
 
     public Collection getCollection() {
         return collection;
+    }
+
+    public Map<Season, Integer> getSeasonProgress() {
+        return seasonProgress;
+    }
+
+    public List<String> getUnlockedSeasons() {
+        return unlockedSeasons;
+    }
+
+    public List<String> getCompletedSpecialLevels() {
+        return completedSpecialLevels;
+    }
+
+    public List<String> getCompletedMiniGames() {
+        return completedMiniGames;
+    }
+
+    public int getTotalStarsEarned() {
+        return totalStarsEarned;
+    }
+
+    public Map<String, Integer> getLevelStars() {
+        return levelStars;
+    }
+
+    public Map<String, Boolean> getChapterCompletion() {
+        return chapterCompletion;
+    }
+
+    public GameProgress getCurrentProgress() {
+        return currentProgress;
     }
 }
