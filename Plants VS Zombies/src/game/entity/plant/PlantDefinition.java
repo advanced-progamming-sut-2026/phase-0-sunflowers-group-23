@@ -19,6 +19,7 @@ public class PlantDefinition
     private int cooldown; // Cooldown in ticks
     private PlantTags tags; // Plant tags
     private List<PlantAbility> abilities;
+    private int attackDamage;
 
     // -> Methods
     // Returns plant type.
@@ -68,6 +69,14 @@ public class PlantDefinition
     {
         // TODO: implement
         return false;
+    }
+
+    public int getAttackDamage() {
+        return attackDamage;
+    }
+
+    public void setAttackDamage(int attackDamage) {
+        this.attackDamage = attackDamage;
     }
 
     public List<PlantAbility> getAbilities()

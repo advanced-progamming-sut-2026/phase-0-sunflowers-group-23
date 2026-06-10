@@ -1,5 +1,6 @@
 package game.world;
 
+import app.enums.GameState;
 import game.entity.sun.Sun;
 import game.world.playground.Grid;
 import game.world.seasons.Season;
@@ -16,6 +17,7 @@ public class GameWorld
     private List<Sun> suns; // Existing suns
     private Grid grid; // Current game grid
     private WorldRule worldRule; // Active world rules
+    private GameState gameState;
 
 
     // -> Methods
@@ -70,5 +72,15 @@ public class GameWorld
     {
         // TODO: implement
         return null;
+    }
+
+    public GameState getGameState()
+    {
+        return gameState;
+    }
+
+    public void setGameState(GameState gameState)
+    {
+        this.gameState = gameState;
     }
 }

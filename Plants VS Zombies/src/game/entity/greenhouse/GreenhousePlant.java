@@ -10,12 +10,11 @@ public class GreenhousePlant
 {
     // -> Properties
     private GreenhousePlantType greenhouseType;
-
     private PlantType plantType;
-
     private LocalDateTime plantedAt;
-
     private LocalDateTime readyAt;
+    private LocalDateTime lastHarvestTime;
+    private int productionValue;
 
     // -> Methods
 
@@ -65,5 +64,21 @@ public class GreenhousePlant
     public void completeGrowth()
     {
         // TODO: implement
+    }
+
+    public LocalDateTime getLastHarvestTime() {
+        return lastHarvestTime;
+    }
+
+    public void setLastHarvestTime(LocalDateTime lastHarvestTime) {
+        this.lastHarvestTime = lastHarvestTime;
+    }
+
+    public int getProductionValue() {
+        return productionValue;
+    }
+
+    public void setProductionValue(int productionValue) {
+        this.productionValue = productionValue;
     }
 }

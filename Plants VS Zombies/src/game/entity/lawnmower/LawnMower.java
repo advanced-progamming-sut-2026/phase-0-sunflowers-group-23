@@ -35,4 +35,9 @@ public class LawnMower
         // TODO
         used = true;
     }
+
+    public void destroyZombiesInRow()
+    {
+        // TODO
+    }
 }

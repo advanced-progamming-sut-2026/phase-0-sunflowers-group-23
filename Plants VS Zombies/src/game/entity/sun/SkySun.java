@@ -53,4 +53,15 @@ public class SkySun extends Sun
         return state == SunState.DROPPING
                 || state == SunState.ON_GROUND;
     }
+
+    public long getRemainingTicks(long currentTick)
+    {
+        long remaining = landingTick - currentTick;
+        return remaining > 0 ? remaining : 0;
+    }
+
+    public double getRemainingSeconds(long currentTick)
+    {
+        return getRemainingTicks(currentTick) / 10.0;
+    }
 }

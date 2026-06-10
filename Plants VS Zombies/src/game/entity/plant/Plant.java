@@ -127,6 +127,11 @@ public class Plant
         // TODO: implement
     }
 
+    public int getAttackDamage() {
+        if (stats == null) return 0;
+        return stats.getAttackDamage();
+    }
+
     public void setStats(PlantDefinition stats) {
         this.stats = stats;
     }

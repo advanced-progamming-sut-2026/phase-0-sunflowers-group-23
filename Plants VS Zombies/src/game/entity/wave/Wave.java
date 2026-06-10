@@ -14,6 +14,7 @@ public class Wave
     private int difficulty; // Wave difficulty value
     private boolean finalWave; // Is this the final wave
     private List<Zombie> zombies; // Zombies belonging to this wave
+    private long delayTicks;
 
 
     // -> Constructor
@@ -86,5 +87,15 @@ public class Wave
     {
         // TODO
         zombies.remove(zombie);
+    }
+
+    public long getDelayTicks()
+    {
+        return delayTicks;
+    }
+
+    public void setDelayTicks(long delayTicks)
+    {
+        this.delayTicks = delayTicks;
     }
 }
